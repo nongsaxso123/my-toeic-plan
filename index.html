@@ -1,583 +1,502 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<title>Schedule Plan 2569</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <script>window.FIREBASE_CONFIG={"apiKey":"AIzaSyAWDwkN4chDFRkXXipmj-i-esRhdpgi63g","authDomain":"my-toeic-plan.firebaseapp.com","projectId":"my-toeic-plan","storageBucket":"my-toeic-plan.firebasestorage.app","messagingSenderId":"200821846877","appId":"1:200821846877:web:6074c391266c3827c46eb4"};</script>
-<title>TOEIC Study Plan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sriracha&family=Mali:wght@400;600;700&display=swap">
 <style>
-/* Layout: a planner page on dotted paper — month grid on the left, a sticky note for the chosen day on the right (stacks under on phones). Week colours are highlighter strokes. */
+/* Layout: one column notebook. "วันนี้" first (what to do now), then TOEIC progress, then the next 2 weeks. Everything else folds away below. */
 :root{
-  --paper:#f6f8fb; --dot:#c9d3e0; --ink:#26324a; --muted:#66728a; --pen:#2b56c7;
-  --card:#ffffff; --line:#d7dfea;
-  --w1:#bff0d4; --w2:#c4e3ff; --w3:#e2d4ff; --w4:#ffd9bf; --w5:#e6e9ee; --w6:#ffc9c4;
-  --note:#fff4a8; --note-ink:#3d3510; --done:#1f8a52; --stamp:#d2443b;
+  --paper:#f5f9f7; --dot:#c6d8cf; --ink:#1c2c25; --muted:#43554c; --pen:#17654b;
+  --card:#ffffff; --line:#d3e2da;
+  --eng:#ffe3a3; --work:#ecd9c6; --term:#c4e3ff; --reg:#e2d4ff; --pay:#ffd9bf; --intern:#bff0d4; --career:#ffd1e3; --check:#eceee9;
+  --note:#fff4a8; --note-ink:#3d3510; --done:#1f8a52; --stamp:#d2443b; --rest:#9db8ac;
   --font-hand:"Sriracha","Mali",cursive;
   --font-body:"Mali","Sriracha",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#161b26; --dot:#2c3547; --ink:#e4e9f2; --muted:#9aa6bd; --pen:#8fb0ff;
-  --card:#1d2433; --line:#323c50;
-  --w1:#1f4a36; --w2:#1d3b5c; --w3:#3a2f5c; --w4:#5a3a26; --w5:#2a3140; --w6:#5c2a2a;
-  --note:#4a4318; --note-ink:#fff3b0; --done:#5fd394; --stamp:#ff7d73; color-scheme:dark}}
+  --paper:#141c19; --dot:#2a3832; --ink:#eef5f1; --muted:#bfd0c8; --pen:#8fe3c1;
+  --card:#1b2521; --line:#30403a;
+  --eng:#5a4a1c; --work:#4a3a2a; --term:#1d3b5c; --reg:#3a2f5c; --pay:#5a3a26; --intern:#1f4a36; --career:#5a2742; --check:#2a312e;
+  --note:#4a4318; --note-ink:#fff3b0; --done:#5fd394; --stamp:#ff7d73; --rest:#4d6a5e; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#161b26; --dot:#2c3547; --ink:#e4e9f2; --muted:#9aa6bd; --pen:#8fb0ff;
-  --card:#1d2433; --line:#323c50;
-  --w1:#1f4a36; --w2:#1d3b5c; --w3:#3a2f5c; --w4:#5a3a26; --w5:#2a3140; --w6:#5c2a2a;
-  --note:#4a4318; --note-ink:#fff3b0; --done:#5fd394; --stamp:#ff7d73; color-scheme:dark}
+  --paper:#141c19; --dot:#2a3832; --ink:#eef5f1; --muted:#bfd0c8; --pen:#8fe3c1;
+  --card:#1b2521; --line:#30403a;
+  --eng:#5a4a1c; --work:#4a3a2a; --term:#1d3b5c; --reg:#3a2f5c; --pay:#5a3a26; --intern:#1f4a36; --career:#5a2742; --check:#2a312e;
+  --note:#4a4318; --note-ink:#fff3b0; --done:#5fd394; --stamp:#ff7d73; --rest:#4d6a5e; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;
-  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 60px}
 h1,h2,h3{font-family:var(--font-hand);font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
 p{margin:0}
 button,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a{color:inherit}
 :focus-visible{outline:3px dashed var(--pen);outline-offset:3px}
 .hand{border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
-
-.page{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-header{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
-.titlebox{display:flex;flex-direction:column;gap:2px}
-h1{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--pen)}
-h1 mark{background:linear-gradient(transparent 55%,var(--w4) 55%,var(--w4) 90%,transparent 90%);color:inherit;padding:0 4px}
+.page{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
 .sub{color:var(--muted)}
-.stats{display:flex;gap:12px;flex-wrap:wrap}
-.stat{background:var(--card);padding:8px 16px;display:flex;flex-direction:column;align-items:center;min-width:92px}
-.stat b{font-family:var(--font-hand);font-weight:400;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat span{font-size:.85rem;color:var(--muted)}
-.bar{height:14px;background:var(--card);overflow:hidden;position:relative}
-.bar i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(-45deg,var(--w1) 0 8px,var(--done) 8px 10px);transition:width .5s}
+.small{font-size:.9rem}
 
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
-@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+header{display:flex;flex-direction:column;gap:12px}
+h1{font-size:clamp(2.2rem,7vw,3rem);color:var(--pen)}
+h1 mark{background:linear-gradient(transparent 55%,var(--intern) 55%,var(--intern) 90%,transparent 90%);color:inherit;padding:0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);padding:6px 8px;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.stat b{font-family:var(--font-hand);font-weight:400;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted);line-height:1.3}
 
-.cal{background:var(--card);padding:16px 14px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.calhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
-.calhead h2{font-size:1.6rem}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.dow{text-align:center;font-family:var(--font-hand);color:var(--muted);font-size:1.05rem}
-.dow.sun{color:var(--stamp)}
-.day{position:relative;min-height:104px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px 14px 9px 12px;
-  padding:6px 7px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:transform .15s}
-.day:hover{transform:rotate(-1deg) translateY(-2px)}
-.day .num{font-family:var(--font-hand);font-size:1.45rem;line-height:1}
-.day .num small{font-size:.75rem;color:var(--muted);font-family:var(--font-body)}
-.day .ico{position:absolute;top:6px;right:7px;font-size:1.05rem}
-.day .topic{font-size:.78rem;line-height:1.3;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
-.day .dots{margin-top:auto;display:flex;gap:3px}
-.day .dots i{width:9px;height:9px;border:1.5px solid var(--muted);border-radius:50%}
-.day .dots i.on{background:var(--done);border-color:var(--done)}
-.day.w1{background:var(--w1)} .day.w2{background:var(--w2)} .day.w3{background:var(--w3)} .day.w4{background:var(--w4)} .day.w5{background:var(--w5)} .day.w6{background:var(--w6)}
-.day.today{border:2.5px solid var(--pen);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
-.day.today::before{content:"วันนี้";position:absolute;top:-11px;left:8px;background:var(--pen);color:var(--card);font-size:.7rem;padding:0 6px;border-radius:6px}
-.day.sel{box-shadow:0 0 0 3px var(--ink);transform:rotate(-1.2deg)}
-.day.past:not(.done){opacity:.75}
-.day.done::after{content:"✓ เสร็จ";position:absolute;right:4px;bottom:6px;font-family:var(--font-hand);color:var(--stamp);
-  border:2px solid var(--stamp);border-radius:6px;padding:0 4px;font-size:.8rem;transform:rotate(-12deg);background:var(--card)}
-.day.blank{background:transparent;border-style:dashed;opacity:.55;cursor:default}
-.day.blank:hover{transform:none}
-@media (max-width:560px){
-  .day{min-height:62px;padding:4px 4px 6px}
-  .day .topic{display:none}
-  .day .num{font-size:1.15rem}
-  .day .ico{top:3px;right:3px;font-size:.85rem}
-  .day .dots i{width:6px;height:6px;border-width:1px}
-  .day.done::after{content:"✓";font-size:.9rem;padding:0 3px}
-  .day.today::before{font-size:.6rem;top:-9px;left:3px}
-}
-.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.9rem}
-.legend span{display:flex;align-items:center;gap:6px}
-.legend i{width:26px;height:12px;border-radius:3px;display:inline-block}
+.panel{background:var(--card);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel h2{font-size:1.6rem}
+.today{background:var(--note);color:var(--note-ink);padding:22px 20px;box-shadow:0 10px 22px -12px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:14px;position:relative}
+.today::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:var(--intern);opacity:.85;transform:rotate(-3deg)}
+.today h2{font-size:1.8rem}
+.today .sub{color:inherit;opacity:.8}
+.block{display:flex;flex-direction:column;gap:8px}
+.block h3{font-size:1.25rem}
+.kind{display:inline-block;align-self:flex-start;font-size:.8rem;font-weight:700;padding:0 8px;border-radius:4px;background:var(--eng);color:#3d3510}
+.rest{font-family:var(--font-hand);font-size:1.3rem}
 
-/* sticky note */
-.note{background:var(--note);color:var(--note-ink);padding:22px 20px 20px;transform:rotate(.8deg);box-shadow:0 10px 22px -12px rgba(0,0,0,.45);
-  display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);min-width:0}
-.note::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:var(--w2);opacity:.85;transform:rotate(-3deg)}
-@media (max-width:900px){.note{position:static;transform:none}}
-.note .when{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.note h3{font-size:1.7rem}
-.navbtn{background:transparent;border:2px solid currentColor;border-radius:50%;width:38px;height:38px;font-family:var(--font-hand);font-size:1.2rem;line-height:1}
-.navbtn:disabled{opacity:.3;cursor:default}
-.wk{display:inline-block;font-size:.85rem;padding:0 8px;border-radius:4px;color:var(--ink)}
-.topicbig{font-family:var(--font-hand);font-size:1.25rem;line-height:1.35}
-.tasks{display:flex;flex-direction:column;gap:10px}
-.trow{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border-bottom:1.5px dashed rgba(0,0,0,.18);padding-bottom:8px}
-.trow .no{font-family:var(--font-hand);font-size:1.2rem;line-height:1.4;min-width:1.2em}
-.task{display:flex;gap:10px;align-items:flex-start;background:none;border:none;text-align:left;padding:2px 0;flex:1;min-width:0}
-.open{flex:none;align-self:center;background:var(--pen);color:var(--card);text-decoration:none;font-weight:700;font-size:.9rem;padding:4px 12px;border-radius:999px;white-space:nowrap}
-.nolink{flex:none;align-self:center;font-size:.8rem;opacity:.7;max-width:7em;text-align:right;line-height:1.3}
-.ty{align-self:flex-start;display:inline-block;font-size:.72rem;font-weight:700;padding:0 6px;border-radius:4px;color:#26324a;white-space:nowrap}
-.ty.learn{background:#c4e3ff} .ty.daily{background:#bff0d4} .ty.test{background:#ffd9bf} .ty.vocab{background:#e2d4ff} .ty.review{background:#e6e9ee} .ty.rest{background:#e6e9ee} .ty.trip{background:#ffc9c4}
-.dir{background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
-.dir h2{font-size:1.5rem}
-.dirgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.dirbox{border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
-.dirbox h3{font-size:1.2rem;color:var(--pen)}
-.dirbox a{color:inherit;font-weight:600;text-underline-offset:3px}
-.dirbox ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
-.dirbox .sub{font-size:.9rem}
-.btns{display:flex;flex-direction:column;gap:8px}
-.btnlink{display:block;text-align:center;background:var(--pen);color:var(--card);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:12px;min-height:44px}
-.btnlink.ghost{background:transparent;color:var(--pen);border:2px solid var(--pen)}
-.open{min-height:36px;display:inline-flex;align-items:center}
-/* phone + iPad: today first, then the month */
-@media (max-width:900px){ .note{order:-1} .layout{gap:18px} }
-@media (max-width:560px){
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
-  .stat{min-width:0;padding:6px 4px}
-  .stat b{font-size:1.25rem}
-  .stat span{font-size:.7rem;text-align:center;line-height:1.2}
-  .day .ico{display:none}
-  .note{padding:20px 14px 16px}
-  .trow{flex-wrap:wrap}
-  .open{margin-left:34px}
-}
-.box{flex:none;width:24px;height:24px;border:2px solid currentColor;border-radius:4px 7px 5px 6px;display:grid;place-items:center;font-family:var(--font-hand);font-size:1.3rem;line-height:1;color:var(--done)}
-.task .box{color:var(--note-ink)}
+.task{display:flex;gap:10px;align-items:flex-start;background:none;border:none;border-bottom:1.5px dashed rgba(0,0,0,.18);text-align:left;padding:4px 0 10px;width:100%}
+.box{flex:none;width:26px;height:26px;border:2px solid currentColor;border-radius:4px 7px 5px 6px;display:grid;place-items:center;font-family:var(--font-hand);font-size:1.4rem;line-height:1;margin-top:1px}
 .task.on .box::after{content:"✓";color:var(--done);transform:translate(2px,-3px) rotate(6deg)}
-.task.on .t{text-decoration:line-through;text-decoration-thickness:2px;opacity:.7}
 .task .t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.task .t small{display:block;opacity:.75}
-.task.bonus .t::before{content:"⭐ ถ้ามีเวลา: ";font-weight:600}
-.hours{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chip{background:transparent;border:2px solid currentColor;border-radius:999px;padding:2px 12px;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--note-ink);color:var(--note)}
-textarea{width:100%;min-height:70px;background:transparent;border:none;border-bottom:2px dashed currentColor;resize:vertical;
+.task .t b{font-weight:700;line-height:1.35}
+.task .t small{display:block;line-height:1.45}
+.okword{color:var(--done);font-weight:700;font-size:.9rem;white-space:nowrap}
+.late{color:var(--stamp);font-weight:700;font-size:.85rem}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:40px;border:2px solid currentColor;border-radius:999px;padding:2px 14px;font-weight:700;text-decoration:none;background:transparent}
+textarea{width:100%;min-height:64px;background:transparent;border:none;border-bottom:2px dashed currentColor;resize:vertical;
   background-image:repeating-linear-gradient(transparent 0 27px,rgba(0,0,0,.12) 27px 28px);line-height:28px;padding:0 2px}
-.mm{display:flex;flex-direction:column;gap:4px;border:2px dashed currentColor;border-radius:8px;padding:8px 12px}
-.mm a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.lesson{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--pen);color:var(--card);text-decoration:none;
-  font-family:var(--font-hand);font-size:1.1rem;padding:6px 16px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
-.save{font-size:.85rem;opacity:.8;min-height:1.2em}
-.cheer{font-family:var(--font-hand);font-size:1.3rem;color:var(--done)}
+.save{font-size:.85rem;min-height:1.2em}
+.sync{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:.85rem}.sync button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
 
-.daily{background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-.daily h2{font-size:1.5rem}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.dcell{border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px}
-.dcell b{font-family:var(--font-hand);font-weight:400;font-size:1.25rem;color:var(--pen)}
-.sync{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.9rem;margin:2px 0 4px}
-.sync .chip{font-size:.85rem}
-.sync.on #syncText{color:var(--done);font-weight:700}
-@media (prefers-reduced-motion:reduce){.day,.bar i{transition:none}.day:hover,.day.sel{transform:none}}
+.big{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:baseline}
+.big b{font-family:var(--font-hand);font-weight:400;font-size:2.6rem;line-height:1;color:var(--pen);font-variant-numeric:tabular-nums}
+.ready{border:2px dashed var(--pen);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.ready b{font-family:var(--font-hand);font-weight:400;font-size:1.25rem;color:var(--pen)}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
+.dow{text-align:center;font-size:.75rem;color:var(--muted)}
+.dd{aspect-ratio:1;max-width:100%;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.7rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.dd.done{background:var(--done);border-color:var(--done);color:var(--card);font-weight:700}
+.dd.bonus{box-shadow:0 0 0 3px var(--intern)}
+.dd.restday{border-style:dashed;border-color:var(--rest)}
+.dd.today{outline:3px solid var(--ink);outline-offset:1px}
+.dd.future{opacity:.45}
+.dd.blank{border:none}
+.dd.exam{border-color:var(--stamp);color:var(--stamp);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid var(--line)}
+.chartbox{overflow-x:auto}
+.chart{width:100%;min-width:300px;height:auto;display:block}
+.chart text{font-family:var(--font-body);font-size:12px;fill:var(--muted)}
+.chart .lbl{fill:var(--ink);font-weight:700}
+
+.next{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.next li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:start;border-bottom:1.5px dashed var(--line);padding-bottom:8px}
+.next .d{font-family:var(--font-hand);font-size:1.15rem;line-height:1.3;color:var(--pen)}
+.next .d small{display:block;font-family:var(--font-body);font-size:.75rem;color:var(--muted)}
+.next .task{border:none;padding:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:.05em;border:1px solid var(--line)}
+.left{font-size:.8rem;color:var(--muted)}
+.left.soon{color:var(--stamp);font-weight:700}
+
+details.more{background:var(--card);border:2px solid var(--ink);border-radius:14px 18px 12px 16px;min-width:0}
+details.more>summary{list-style:none;cursor:pointer;padding:12px 16px;font-family:var(--font-hand);font-size:1.35rem;color:var(--pen);display:flex;gap:10px;align-items:center}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸";transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more>.in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.mgroup{display:flex;flex-direction:column;gap:6px}
+.mgroup h3{font-size:1.2rem;color:var(--pen)}
+.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.steps li::marker{font-family:var(--font-hand);color:var(--pen)}
+.srcs{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.srcs a{font-weight:600;text-underline-offset:3px}
+@media (max-width:480px){ .stat b{font-size:1.3rem} .today{padding:20px 14px} .panel{padding:16px 14px} }
+@media (prefers-reduced-motion:reduce){details.more>summary::before{transition:none}}
 </style>
-</head>
-<body>
-
 
 <div class="page">
   <header>
-    <div class="titlebox">
-      <p class="sub">🏠 หน้าหลัก เปิดหน้านี้ทุกวัน</p>
-      <h1>แผน <mark>TOEIC</mark> ✏️</h1>
-      <div class="sync" id="syncBox" hidden><span id="syncText">กำลังเชื่อมต่อ...</span><button class="chip" id="syncBtn" hidden>🔐 เข้าสู่ระบบด้วย Google</button></div>
-      <p class="sub">เปิดหน้านี้ก่อนทำงานอื่นทุกวัน<br>วันยุ่ง ทำแค่ข้อ 1 และ 2 (45 นาที)<br>สอบ ส. 28 พ.ย. 9:30 ที่เชียงใหม่</p>
-    </div>
+    <p class="sub">ปี 4 ภาค 2 ถึงฝึกงาน (ธ.ค. 2569 ถึง ก.ย. 2570)</p>
+    <h1>แผน <mark>ปี 4</mark> ✏️</h1>
     <div class="stats">
-      <div class="stat hand"><b id="stDone">0/28</b><span>วันที่ทำครบ</span></div>
-      <div class="stat hand"><b id="stStreak">0 🔥</b><span>ติดกันกี่วัน</span></div>
-      <div class="stat hand"><b id="stHours">0</b><span>ชั่วโมงรวม</span></div>
-      <div class="stat hand"><b id="stLeft">30</b><span>วันถึงสอบ</span></div>
+      <div class="stat hand"><b id="stReg"></b><span>วัน ถึงลงทะเบียน</span></div>
+      <div class="stat hand"><b id="stOpen"></b><span>วัน ถึงเปิดภาค 2</span></div>
+      <div class="stat hand"><b id="stIntern"></b><span>วัน ถึงฝึกงาน</span></div>
     </div>
   </header>
-  <div class="bar hand" aria-hidden="true"><i id="barFill"></i></div>
 
-  <div class="layout">
-    <section class="cal hand" aria-label="ปฏิทิน">
-      <div class="calhead"><h2>ตุลาคม → พฤศจิกายน</h2><span class="sub">แตะวันเพื่อดูงาน</span></div>
-      <div class="grid" id="grid"></div>
-      <div class="legend" id="legend"></div>
-    </section>
-
-    <aside class="note" id="note" aria-live="polite">
-      <div class="when">
-        <button class="navbtn" id="prevBtn" aria-label="วันก่อนหน้า">‹</button>
-        <h3 id="nDate">—</h3>
-        <button class="navbtn" id="nextBtn" aria-label="วันถัดไป">›</button>
-      </div>
-      <div><span class="wk" id="nWeek"></span></div>
-      <p class="topicbig" id="nTopic"></p>
-      <p id="nDetail"></p>
-      <p style="font-weight:700">ทำทีละข้อ กดเปิด ทำเสร็จกลับมาติ๊ก</p>
-      <div class="tasks" id="nTasks"></div>
-      <div class="hours"><span>วันนี้ทำไป</span>
-        <button class="chip" data-h="1">1</button><button class="chip" data-h="2">2</button><button class="chip" data-h="3">3</button><button class="chip" data-h="4">4+</button><span>ชม.</span></div>
-      <label for="nNote">จดสั้น ๆ: ยากตรงไหน</label>
-      <textarea id="nNote" placeholder="เช่น Part 2 ข้อ 7 ฟังไม่ทัน ..."></textarea>
-      <p class="cheer" id="nCheer"></p>
-      <p class="save" id="nSave"></p>
-      <button class="chip" id="copyBtn" style="align-self:flex-start">📋 คัดลอกผลส่งติวเตอร์</button>
-    </aside>
-  </div>
-
-  <section class="dir hand" aria-label="หน้าทั้งหมด">
-    <h2>🗂️ หน้าทั้งหมด</h2>
-    <p class="sub">ปกติไม่ต้องใช้ กดเปิดจากในวันได้เลย</p>
-    <p class="sub" id="siteNote" hidden>บทเรียนและหน้าฝึกเปิดใน claude.ai ต้องล็อกอิน</p>
-    <div class="dirgrid">
-      <div class="dirbox">
-        <h3><span class="ty learn">📘 บทเรียน</span></h3>
-        <p class="sub">วันละบท มี Grammar ฟัง และอ่าน</p>
-        <div class="btns" id="dirLessons"></div>
-      </div>
-      <div class="dirbox">
-        <h3><span class="ty daily">🎙️ ฝึกประจำวัน</span></h3>
-        <p class="sub">หน้าเดียว ใช้ทุกวัน เปลี่ยนแค่ชุด</p>
-        <div class="btns"><a class="btnlink" href="https://claude.ai/artifact/Jbhi6ZQVo1AWRxw9NZwu7R" target="_blank" rel="noopener">ฝึกประจำวัน</a><a class="btnlink" href="https://claude.ai/artifact/1L1dDCWeNn1i4xjVRU1kdm" target="_blank" rel="noopener">🎮 ศัพท์วันละ 15 คำ</a></div>
-      </div>
-      <div class="dirbox">
-        <h3><span class="ty test">📝 สอบเต็ม</span></h3>
-        <p class="sub">เปิดเฉพาะวันที่ปฏิทินบอก</p>
-        <ul>
-          <li>Test 2 ✓ เสร็จ</li>
-          <li>Test 3 วันพฤหัส 26 พ.ย.</li>
-        </ul>
-        <div class="btns"><a class="btnlink" href="https://claude.ai/artifact/LAnr1gPQEypmJ8Y89JezJ4" target="_blank" rel="noopener">🎧 Test 3 ฟัง (มีบทพูดและเฉลย)</a><a class="btnlink" href="https://claude.ai/artifact/JazAr26G3ZxLwbFjDZ34rf" target="_blank" rel="noopener">📖 Test 3 อ่าน (มีคำแปลและเฉลย)</a></div>
-      </div>
-      <div class="dirbox">
-        <h3>🧳 วันสอบจริง</h3>
-        <p class="sub">ไป ศ. 27 สอบ ส. 28 กลับ อา. 29</p>
-        <div class="btns"><a class="btnlink" id="tripLink" href="https://claude.ai/artifact/TUAFTawp2MCMw8jTt2zACq" target="_blank" rel="noopener">🚌 แผนเดินทาง 27–29 พ.ย.</a><a class="btnlink ghost" id="examLink" href="https://claude.ai/artifact/QmfaPUZ3ZYL1tvCodfu2BF" target="_blank" rel="noopener">ข้อมูลวันสอบ</a></div>
-      </div>
+  <section class="today" aria-label="วันนี้">
+    <div><p class="sub" id="tWeek"></p><h2 id="tDate"></h2></div>
+    <div class="block" id="tToeic"></div>
+    <div class="block" id="tOther"></div>
+    <div class="block">
+      <label for="tNote"><b>จดสั้น ๆ ของวันนี้</b></label>
+      <textarea id="tNote" placeholder="เช่น Part 7 ทำถึงข้อ 160 สมาธิหมด"></textarea>
+      <p class="save" id="tSave"></p>
+      <div class="sync"><span id="syncText"></span><button id="syncBtn" hidden></button></div>
     </div>
   </section>
+
+  <section class="panel hand" aria-label="TOEIC รอบ 2">
+    <h2>📈 TOEIC รอบ 2</h2>
+    <div class="big"><p><b id="daysDone">0</b> วันที่ทำแล้ว</p><p class="sub" id="weekDone"></p></div>
+    <div class="ready" id="ready"></div>
+    <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 560 220" role="img" aria-label="กราฟคะแนน TOEIC"></svg></div>
+    <p class="sub small">ทุกวันเสาร์ทำมินิเทสต์แล้วส่งผลให้ Claude ลงคะแนนในกราฟนี้ให้</p>
+    <div class="dots" id="dots"></div>
+    <div class="legend">
+      <span><i style="background:var(--done);border-color:var(--done)"></i>ทำแล้ว</span>
+      <span><i style="box-shadow:0 0 0 3px var(--intern)"></i>ทำโบนัสด้วย</span>
+      <span><i style="border-style:dashed;border-color:var(--rest)"></i>วันพัก</span>
+      <span><i></i>ยังไม่ได้ทำ ไม่เป็นไร</span>
+    </div>
+  </section>
+
+  <section class="panel hand" aria-label="2 สัปดาห์ข้างหน้า">
+    <h2>⏰ 2 สัปดาห์ข้างหน้า</h2>
+    <ul class="next" id="nextList"></ul>
+  </section>
+
+  <details class="more" id="dAll">
+    <summary>📝 ทุกเรื่องที่ต้องทำ ถึง ก.ย. 2570</summary>
+    <div class="in" id="allList"></div>
+  </details>
+
+  <details class="more" id="dIntern">
+    <summary>🧭 ฝึกงาน: ขั้นตอนและเอกสาร</summary>
+    <div class="in">
+      <ol class="steps">
+        <li>ผ่านกิจกรรม MFU Pre-internship</li>
+        <li>หาบริษัท แล้วยื่นเรื่องในระบบ MIS พร้อมเอกสาร (ภายใน 3 เม.ย. 2570)</li>
+        <li>อาจารย์อนุมัติในระบบ MIS</li>
+        <li>มหาลัยส่งจดหมายไปบริษัท แล้วรอบริษัทตอบรับ</li>
+        <li>เข้าปฐมนิเทศ 3 เม.ย. 2570</li>
+        <li>รับหนังสือส่งตัว 26 เม.ย. ถึง 7 พ.ค. 2570</li>
+        <li>เริ่มฝึกงาน 24 พ.ค. 2570 และจ่ายค่าวิชาใน REG 24 ถึง 27 พ.ค.</li>
+        <li>ฝึกจบแล้ว นำเสนอผลงาน 13 ถึง 24 ก.ย. 2570</li>
+      </ol>
+      <p class="sub small">สหกิจ 16 สัปดาห์ เกรดเฉลี่ยอย่างน้อย 2.00 และหน่วยกิตอย่างน้อย 90</p>
+      <h3>📎 เอกสารยื่น MIS</h3>
+      <div id="docList"></div>
+    </div>
+  </details>
+
+  <details class="more" id="dHist">
+    <summary>🕘 ทำไปแล้ว</summary>
+    <div class="in"><ul class="next" id="histList"></ul></div>
+  </details>
+
+  <details class="more">
+    <summary>🔎 วันที่มาจากไหน</summary>
+    <div class="in srcs">
+      <a href="https://reg.mfu.ac.th/academic-calendar" target="_blank" rel="noopener">ปฏิทินการศึกษา MFU (reg.mfu.ac.th)</a>
+      <a href="https://reg.mfu.ac.th/announcement" target="_blank" rel="noopener">ประกาศส่วนทะเบียน MFU</a>
+      <span>ประกาศ MFU ปฏิทินกิจกรรมฝึกงาน ปีการศึกษา 2569 (PDF ในโฟลเดอร์ Schedule plan)</span>
+      <span>อีเมลมหาลัย เช็กเมื่อ 30 พ.ย. 2569</span>
+      <span>เรื่องที่เขียนว่า "แผนแนะนำ" ปรับวันได้ ที่เหลือมาจากประกาศ MFU</span>
+    </div>
+  </details>
 </div>
 
 <script>
-/* ---------- plan data ---------- */
-const START = new Date(2026, 9, 25);
-const EXAM = new Date(2026, 10, 28);
-const WEEKS = {
-  w1:{label:"ช่วงแรก: เริ่มใหม่ Grammar หลัก"},
-  w2:{label:"12 พ.ย.: Tense"},
-  w3:{label:"20–22 พ.ย.: Grammar ที่ออกบ่อย และ Part 6 (วันละ 2 เรื่อง)"},
-  w4:{label:"23–27 พ.ย.: สอบเต็ม, Reading, Part 3–4 และซ้อมแบบสอบคอม"},
-  w5:{label:"พัก ติดงาน และเดินทาง"},
-  w6:{label:"วันสอบ"}
-};
-/* Pages (artifacts). Every task row in a day links straight to the page it needs.
-   The same file also runs as a plain website (GitHub Pages): there it saves to this browser instead of the claude db. */
-const ONSITE = /github\.io$/.test(location.hostname);
-const LOCAL_KEY = "toeic-progress";
-/* ticks made on claude.ai before the website existed, so the site does not start empty */
-const SEED = {"2026-10-25":{tasks:{lesson:true,listen:true,read:true,vocab:true},hours:0,note:""}};
-const MM = "https://memmoread.com";
-const T1 = MM+"/toeic/online-test/simulator/toeic-actual-test-simulation-test-1";
-const T2 = MM+"/toeic/online-test/simulator/toeic-actual-test-simulation-test-2";
-const T3 = MM+"/toeic/online-test/simulator/toeic-actual-test-simulation-test-3";
-const T3L = "https://claude.ai/artifact/LAnr1gPQEypmJ8Y89JezJ4";
-const T3R = "https://claude.ai/artifact/JazAr26G3ZxLwbFjDZ34rf";   // our own Test 3 Reading page (Thai explanations)   // our own Test 3 Listening page (transcript + answers)
-const PAGE = {
-  d1:"https://claude.ai/artifact/DMbn4wAevcTfxWqfgz9k1Q",
-  daily:"https://claude.ai/artifact/Jbhi6ZQVo1AWRxw9NZwu7R",
-  examday: ONSITE ? "exam-day.html" : "https://claude.ai/artifact/QmfaPUZ3ZYL1tvCodfu2BF",
-  trip: ONSITE ? null : "https://claude.ai/artifact/TUAFTawp2MCMw8jTt2zACq",
-  map: "https://claude.ai/artifact/5YfsbzxdmuDnzfQDTSDdPJ",
-  L: {1:"https://claude.ai/artifact/Ca3gsZCQnYQ1JWEMBsDts9", 2:"https://claude.ai/artifact/KUe8a8ixjq4pgAp4LTHXoh", 3:"https://claude.ai/artifact/98xXyv29gj65wnNhiba5uE", 4:"https://claude.ai/artifact/LQ2JmojUSpHPSuCAxrMs6i", 5:"https://claude.ai/artifact/NR3LS4eqEmWLT6HQJPuWmu", 6:"https://claude.ai/artifact/Ah4J7u7J6gXMMfDWMdLbhX", 7:"https://claude.ai/artifact/FyJb11x33VNe6D7KSHxcXK"}   // lesson number -> artifact url (TOEIC Lesson 01, 02 ...), filled in as each lesson is made
-};
-const TYPE = {learn:"📘 บทเรียน", daily:"🎙️ ฝึก", test:"📝 ข้อสอบ", vocab:"🎮 ศัพท์", review:"🔁 ทบทวน", rest:"🌿 พัก", trip:"🚌 เดินทาง"};
-/* task = [key, type, label, time, url|null, bonus?] — keys stay the same as before so saved ticks keep working */
-const VOCAB = "VOCAB";   // replaced by the day's Memmoread vocab set
-const tLesson = url=>["lesson","learn","บทเรียนและ Mock","40 นาที",url];
-const tListen = set=>["listen","daily",`ฟังเขียนตาม และพูดตาม${set?` (ชุด ${set})`:""}`,"30 นาที",set?PAGE.daily+"#set="+set:null];
-const tRead = set=>["read","daily",`อ่าน Part 7 จับเวลา${set?` (ชุด ${set})`:""}`,"30 นาที",set?PAGE.daily+"#set="+set:null];
-/* from 12 Nov: our own vocab page (15 words a day in real test sentences, review of missed words) */
-const tVocab = ["vocab","vocab","ศัพท์ 15 คำ และทวนคำที่ผิด","15 นาที","https://claude.ai/artifact/1L1dDCWeNn1i4xjVRU1kdm"];
-/* bonus: Memmoread has only 3 online tests (all already assigned), so the extra is a redo of the day's Mock under real-test rules */
-const tHalf = url=>["half","learn","ทำ Mock ซ้ำแบบสอบจริง","ฟัง 1 รอบ ส่งทีเดียว",url,true];
-const STD = (lesson, set)=>[tLesson(lesson), tListen(set), tRead(set), tVocab, tHalf(lesson)];
-const MINI = (label, url)=>[["test","test",label,"60 นาที",url||null], ["review","review","ทวนข้อผิด จดกฎที่ลืม","40 นาที",null], tVocab];
-const FULL = (label, url)=>[["test","test",label,"2 ชั่วโมง",url], ["score","test","จดคะแนนลงช่องบันทึก","5 นาที",null], tVocab];
-const REVIEW = [["review","review","ดูข้อผิดทีละข้อ","60 นาที",null], ["listen","review","ฟังข้อผิดซ้ำ","30 นาที",null], tVocab, ["half","review","ฝึก Part ที่อ่อนสุด","",null,true]];
-/* new plan from 30 Oct: 4 small boxes a day. Busy day = box 1 + vocab is enough (listen / read are ⭐ extras).
-   One lesson page per day holds the grammar, the listening set (#listen) and the reading set (#read). */
-const BOX = url=>[["lesson","learn","Grammar ใหม่ 1 เรื่อง และข้อจริง","30 นาที",url], tVocab,
-  ["listen","learn","ฟังข้อจริง รอบเดียว","25 นาที",url&&url+"#listen",true],
-  ["read","learn","อ่าน Part 7 แค่ 2–3 บทความ","25 นาที",url&&url+"#read",true]];
-const WORK = ["w5","💼","ติดงาน","ไม่เป็นไร ไม่ต้องตามทำย้อนหลัง",[["rest","rest","พัก","",null]]];
-/* from 20 Nov: 4–5 hours a day for TOEIC, so 2 lessons a day and listen / read are not optional any more */
-const BOX2 = (a, b, nameA, nameB)=>[["lesson","learn",`① ${nameA}`,"40 นาที",a], ["lesson2","learn",`② ${nameB}`,"40 นาที",b],
-  ["listen","learn","ฟังข้อจริง รอบเดียว","30 นาที",a&&a+"#listen"],
-  ["read","learn","อ่าน Part 7","30 นาที",b&&b+"#read"], tVocab];
-const REST = (extra, url)=>[["chill","rest","ฟังเพลงหรือพอดแคสต์","30 นาที",null], ["sleep","rest",extra||"นอนเร็ว","",extra?(url||PAGE.examday):null]];
+/* [id, start, end, category, title, detail, source, url] */
+const EV = [
+  ["h-ee","2026-10-16","2026-10-18","eng","ติว Exit Exam อังกฤษ (EE)","3 วัน 11 บท","hist"],
+  ["h-ee-pass","2026-10-25","2026-10-25","eng","ผล EE อังกฤษ: ผ่าน","เหลือ Exit Exam อีก 3 วิชา สอบได้หลังเรียนครบทุกวิชา","hist"],
+  ["h-toeic","2026-10-25","2026-11-27","eng","ติว TOEIC รอบ 1","","hist","https://claude.ai/artifact/1jb5VHszRj9v4h7qVePJMn"],
+  ["h-intent","2026-11-02","2026-11-06","intern","แจ้งความประสงค์ฝึกงานภาคฤดูร้อน 3/2569","","hist"],
+  ["h-se","2026-11-26","2026-11-26","term","สอบไฟนอล SE Case Studies","","hist"],
+  ["h-t3","2026-11-26","2026-11-26","eng","ซ้อม TOEIC Test 3 ฟังรอบเดียว","","hist"],
+  ["h-exam","2026-11-28","2026-11-28","eng","สอบ TOEIC จริง ได้ 580","ม.ฟาร์อีสเทอร์น เชียงใหม่ แบบคอม","hist"],
+  ["h-r2","2026-12-03","2026-12-03","eng","เริ่ม TOEIC รอบ 2","Test 3 Part 6 และ Part 7 ถึงข้อ 160","hist"],
 
-/* [week, icon, topic, detail, tasks, lessonUrl] — one per day from 25 Oct.
-   Test 1 and Test 2 (done 29 Oct) = lesson bank · Test 3 = final check */
-const PLAN = [
- ["w1","🎧","Part 2 คำตอบอ้อม และ Part 5","บทแรก ใช้ข้อจริง Test 1",STD(PAGE.d1,1),PAGE.d1],
- WORK, WORK, WORK,
- ["w1","🏁","สอบเต็ม Test 2 ✓","ทำครบ 200 ข้อแล้ว วันนี้พักได้เลย",FULL("สอบเต็ม Test 2",T2)],
- ["w1","🧱","ชนิดคำ แบบ TOEIC","เริ่มใหม่จากศูนย์ ดูตำแหน่งในประโยค",BOX(PAGE.L[1]),PAGE.L[1]],
- ["w1","⏰","Tense 1","ปัจจุบัน อดีต อนาคต และ have + V3",BOX(PAGE.L[2]),PAGE.L[2]],
- ["w1","⏳","Tense 2","by the time, by next month, had + V3",BOX(PAGE.L[3]),PAGE.L[3]],
- /* 2–11 Nov: busy with other work. New plan from 12 Nov (study this FIRST each day, before other work). */
- WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK, WORK,
- ["w2","⏳","Tense 2 (กลับมาเริ่ม)","by the time, by next month, had + V3",BOX(PAGE.L[3]),PAGE.L[3]],
- /* 13–19 Nov: away. New plan from 20 Nov (4–5 hours a day). */
- WORK, WORK, WORK, WORK, WORK, WORK, WORK,
- ["w3","🔄","ทวนบท 1–3 และ Passive","สไลด์ทวนก่อน แล้วค่อยเรียน be + V3",[["rev","review","สไลด์ทวนบท 1–3 และข้อสอบทวน 16 ข้อ","25 นาที","https://claude.ai/artifact/E7HsfnVVxkVn7n6CoDHhfo"], ...BOX(PAGE.L[4]).map(t=>t[5]?t.slice(0,5):t)],PAGE.L[4]],
- ["w3","🔗","คำเชื่อม และแผนที่ grammar","although / despite / unless แล้วรวมบท 1–5 เป็นต้นไม้ต้นเดียว",[...BOX2(PAGE.L[5],null,"คำเชื่อม","").filter(t=>t[0]!=="lesson2"&&t[0]!=="read"), ["read","learn","อ่าน Part 7","10 นาที",PAGE.L[5]&&PAGE.L[5]+"#read"], ["map","review","แผนที่ grammar และข้อคละ 16 ข้อ","50 นาที",PAGE.map]],PAGE.L[5]],
- ["w3","🙋","สรรพนาม, who / which, preposition และ Part 6","ฝึกเรื่องละ 6 ข้อ แล้วทำข้อจริง 10 ข้อ",BOX2(PAGE.L[6],null,"บทที่ 6 คำเล็ก ๆ","").filter(t=>t[0]!=="lesson2"&&t[0]!=="read"),PAGE.L[6]],
- ["w4","🏁","สอบเต็ม Test 3","ฟังรอบเดียวเหมือนสอบจริง แล้วทวนข้อผิด",[["test","test","สอบเต็ม Test 3","2 ชั่วโมง",T3], ["score","test","จดคะแนนลงช่องบันทึก","5 นาที",null], ["review","review","ดูข้อผิดทีละข้อ","60 นาที",null], tVocab]],
- ["w4","🧹","เก็บงานวันที่ 22–23","บทที่ 6 และฟัง Part 3 (Test 3 ย้ายไปพรุ่งนี้)",[["lesson","learn","บทที่ 6 คำเล็ก ๆ และฟัง Part 3","90 นาที",PAGE.L[6]]]],
- ["w4","🩹","ทวนบทที่ 6 และอุดรูรั่ว","8 เรื่องที่ยังไม่ได้เรียน เรื่องละ 6 ข้อ แล้วทำข้อจริง 10 ข้อ",[["rev","review","ทวนบทที่ 6 และข้อคละบท 1–6","15 นาที","https://claude.ai/artifact/L9gXXpXGLf5BycCDVSdZhG"], ["lesson","learn","บทที่ 7 อุดรูรั่ว: 8 เรื่องที่ยังไม่ได้เรียน","3 ชั่วโมง",PAGE.L[7]], tVocab],PAGE.L[7]],
- ["w4","🏁","สอบ SE และสอบเต็ม Test 3","สอบ SE แค่ไม่กี่ชั่วโมง ที่เหลือทำ Test 3 (ฟังรอบเดียว = ซ้อมแบบสอบคอมไปด้วย)",[["advisor","review","📣 ก่อนเริ่ม: อัปเดต Senior Project 2 ให้อาจารย์ที่ปรึกษา","",null], ["test","test","Test 3 ฟัง Part 1–4 (หน้าของเรา ฟังรอบเดียว)","50 นาที",T3L], ["test2","test","Test 3 อ่าน Part 5–7 (หน้าของเรา มีเฉลยละเอียด)","75 นาที",T3R], ["score","test","ส่งคะแนนให้ติวเตอร์","5 นาที",null], ["review","review","ดูข้อผิดทีละข้อ","60 นาที",null], tVocab, ["pack","rest","จัดกระเป๋าตามรายการ","",PAGE.trip||PAGE.examday], ["sleep","rest","นอนเร็ว","",null]]],
- ["w4","🚌","ทวนเบา ๆ และเดินทางไปเชียงใหม่","เช้าทวน 2 ชม. แล้วเดินทาง และพัก",[["review","review","อ่านสมุดจดกฎ 📌 และข้อที่เคยผิด","60 นาที",null], ["test","test","Part 5 20 ข้อ จับเวลา (ข้อที่เคยทำแล้ว)","20 นาที",null], tVocab, ["go","trip","ขึ้นรถไปเชียงใหม่","เวลาดูในแผนเดินทาง",PAGE.trip], ["site","trip","เดินไปดูทางไปสนามสอบ","ก่อนมืด",PAGE.trip], ["sleep","rest","พัก และนอนก่อน 4 ทุ่ม","",null]]],
- ["w6","✍️","วันสอบ TOEIC 9:30","ถึงสนามสอบ 8:30 เอาบัตรประชาชนไป",[["exam","trip","ไปสอบ ถึงก่อน 8:30","บัตรประชาชน",PAGE.trip], ["score","test","จดคะแนนลงช่องบันทึก","รอบคอมเห็นคะแนนทันที",null]]],
- ["w5","🏠","กลับบ้าน","เวลาดูในแผนเดินทาง",[["back","trip","ขึ้นรถกลับ","เวลาดูในแผนเดินทาง",PAGE.trip]]]
+  ["p-advisor","2026-11-30","2026-11-30","check","นัดอาจารย์ Senior Project 2","ถามด้วยว่า Exit Exam อีก 3 วิชา สอบได้รอบไหน","mail"],
+  ["w-manual","2026-11-30","2026-12-01","work","แก้คู่มือ MFU Document","ส่งภายใน 1 ธ.ค.","plan"],
+  ["w-uat","2026-12-02","2026-12-04","work","ทดสอบระบบ MFU Document กับ stakeholder","ช่วง deploy อาจมีงานแก้แทรกเข้ามา","plan"],
+  ["p-sec","2026-12-01","2026-12-06","check","เช็กคำเตือนรหัสลับหลุด","GitHub repo my-toeic-plan และ Railway ให้เปลี่ยนรหัส\nทำก่อนโชว์ GitHub ให้บริษัท","mail"],
+  ["p-debt","2026-12-01","2026-12-10","check","เช็กหนี้ค้างชำระใน REG","ถ้ามีหนี้ค้าง จะลงทะเบียนไม่ได้","mail"],
+  ["p-resume","2026-12-04","2026-12-16","career","ทำ Resume ฉบับแรก","ลิสต์ก่อน: โปรเจกต์ (ODPRS, Senior Project, Case Study ระบบโรงพยาบาล, CTF) ทักษะ และ TOEIC 580\nแล้วให้ Claude ช่วยเรียบเรียงเป็นอังกฤษ","plan"],
+  ["p-port","2026-12-10","2026-12-20","career","อัปเดต Portfolio และ GitHub","เลือกงานเด่น 3 ถึง 4 ชิ้น","plan"],
+  ["m-shots", "2026-12-08", "2026-12-19", "intern", "แคปหน้าจอ ODPRS 2 ถึง 3 รูป", "หน้าส่งคำขอ คิวของเจ้าหน้าที่ และ dashboard\nใช้ข้อมูลตัวอย่าง ห้ามมีข้อมูลจริงของผู้ใช้", "plan"],
+  ["m-transcript", "2026-12-17", "2026-12-19", "intern", "โหลด Transcript จาก REG", "ผลภาค 1 ประกาศ 17 ธ.ค.\nถ้า GPA ไม่ใช่ 3.29 แล้ว บอก Claude ให้แก้ใน Resume ด้วย", "plan"],
+  ["m-send", "2026-12-17", "2026-12-22", "intern", "ส่งใบสมัคร Murata ตำแหน่ง DT and DU", "ไฟล์ Resume: Schedule plan/resume/Sorrawit_Thanakhwang_Resume.pdf\nแนบ Transcript และรูป ODPRS\n\nช่องข้อมูลที่เป็นประโยชน์ (ไทย):\nสามารถย้ายมาพักที่จังหวัดลำพูนได้ตลอดช่วงฝึกงาน (24 พ.ค. ถึง 10 ก.ย. 2570) ผลงานที่ตรงกับตำแหน่ง Digital Transformation and Data Utilization มากที่สุดคือ ODPRS ระบบที่เปลี่ยนการขอพิมพ์เอกสารด้วยใบฟอร์มกระดาษให้เป็น workflow บนเว็บ ตอนนี้ใช้งานจริงในมหาวิทยาลัยแล้ว\n\n(อังกฤษ):\nI can relocate to Lamphun for the whole co-op period (24 May to 10 Sep 2027). My project closest to this role is ODPRS, which turned the university's paper printing request form into a web workflow and is now in use at the university.\n\nถ้าถามคะแนน TOEIC: 580 จาก พ.ย. กำลังเตรียมสอบใหม่ เป้า 750\nส่งแล้วบอก Claude", "plan"],
+  ["p-linkedin","2026-12-14","2026-12-20","career","อัปเดต LinkedIn","Software Engineering student มองหาที่ฝึกงาน พ.ค. ถึง ก.ย. 2570","plan"],
+  ["p-oil","2026-12-14","2026-12-22","check","ติดต่ออาจารย์ออย เรื่องวิชา Enterprise Architecture","บอกล่วงหน้าว่าจะลงวิชานี้วันลงทะเบียน 23 ถึง 24 ธ.ค.","plan"],
+  ["t2-cpa","2026-12-15","2026-12-31","eng","ดูรอบสอบ TOEIC เดือน ม.ค. และ ก.พ.","LINE @cpa_thailand\nยังไม่ต้องจอง จองเมื่อคะแนนถึง 700 สองครั้งติด","plan"],
+  ["s1-grade","2026-12-17","2026-12-17","term","ประกาศผลการเรียน ภาค 1","","reg"],
+  ["s2-pre2","2026-12-23","2026-12-24","reg","ลงทะเบียนล่วงหน้า รอบ 2","ลงวิชาที่ลงซ้ำ และ Enterprise Architecture\nลงแล้วแจ้งอาจารย์ออยให้อนุมัติ","reg"],
+  ["s2-ann2","2026-12-26","2026-12-26","reg","ดูประกาศรายวิชาที่ได้ รอบ 2","เข้า REG ดูว่าได้ทุกวิชาไหม","reg"],
+  ["s2-conf2","2026-12-28","2027-01-01","reg","ยืนยันลงทะเบียนออนไลน์ รอบ 2","ยืนยันใน REG ไม่งั้นวิชาหลุด","reg"],
+  ["s2-pay2","2026-12-28","2027-01-03","pay","จ่ายค่าเทอม รอบ 2","จ่ายผ่าน REG ภายใน 3 ม.ค.","reg"],
+  ["s2-open","2027-01-04","2027-01-04","term","เปิดภาค 2 เรียนวันแรก","","web"],
+  ["p-late","2027-01-04","2027-01-15","check","ถ้ายังได้วิชาไม่ครบ ถามส่วนทะเบียน","โทร 053-916369 ถึง 72\nregistration.reg@mfu.ac.th","plan"],
+  ["p-apply1", "2027-01-04", "2027-01-15", "intern", "ตามเรื่อง Murata ถ้ายังเงียบ", "ถามฝ่ายสหกิจ 053 916366 หรือ internship@mfu.ac.th\nว่าแบบฟอร์มจาก Job Fair ยังรับอยู่ไหม และติดตามกับ HR ของ Murata ได้ทางไหน", "plan"],
+  ["p-apply2", "2027-02-01", "2027-02-28", "intern", "สัมภาษณ์ Murata (ถ้าได้นัด)", "ถ้ายังไม่มีคำตอบ หรือไม่ได้ ปรึกษา Claude เรื่องที่สำรองทันที\nเส้นตายกรอกบริษัทใน MIS คือ 3 เม.ย.", "plan"],
+  ["t2-last","2027-02-15","2027-02-15","eng","วันสุดท้ายที่จะสอบ TOEIC รอบ 2","ถึงวันนี้ยังไม่ถึง 700 ก็สอบอยู่ดี","plan"],
+  ["p-docs","2027-03-01","2027-03-20","intern","เตรียมเอกสารยื่น MIS","ดูรายการในหัวข้อฝึกงานด้านล่าง","plan"],
+  ["p-mis","2027-03-27","2027-03-27","intern","เป้า: กรอกบริษัทใน MIS ให้เสร็จ","กรอกได้บริษัทเดียว เปลี่ยนทีหลังไม่ได้","plan"],
+  ["in-mis","2027-04-03","2027-04-03","intern","วันสุดท้ายกรอกบริษัทใน MIS และปฐมนิเทศ","ปฐมนิเทศต้องลงชื่อ 2 ครั้ง","mis"],
+  ["p-ss-reg","2027-04-15","2027-04-30","reg","เช็กวันลงทะเบียนและค่าเทอมภาค 3","ดูที่ reg.mfu.ac.th","plan"],
+  ["in-letter","2027-04-26","2027-05-07","intern","รับหนังสือส่งตัว","ส่งมาทางอีเมลมหาลัย เอาไปให้บริษัทวันแรก","mis"],
+  ["p-house","2027-05-01","2027-05-20","intern","หาที่พัก และวางแผนเดินทางไปฝึกงาน","","plan"],
+  ["s2-close","2027-05-08","2027-05-08","term","ปิดภาค 2 (ประมาณ)","","web"],
+  ["p-exit","2027-05-08","2027-05-15","check","ถามรอบสอบ Exit Exam อีก 3 วิชา","รอดูอีเมลส่วนทะเบียน เลยเวลาแล้วสิทธิ์หลุด","plan"],
+  ["in-start","2027-05-24","2027-05-24","intern","วันแรกของการฝึกงาน 🎉","","mis"],
+  ["in-pay","2027-05-24","2027-05-27","pay","จ่ายค่าวิชาฝึกงานใน REG","","mis"],
+  ["in-visit","2027-07-05","2027-09-10","intern","อาจารย์มาเยี่ยมที่ฝึกงาน","","mis"],
+  ["p-job","2027-08-01","2027-09-30","career","อัปเดต Resume และเริ่มสมัครงาน","","plan"],
+  ["in-end-co","2027-09-10","2027-09-10","intern","วันสุดท้ายฝึกงาน","","mis"],
+  ["in-pres-co","2027-09-13","2027-09-24","intern","นำเสนอผลฝึกงาน","","mis"]
 ];
+const CATS = {eng:"TOEIC", work:"งาน", term:"เทอม", reg:"ลงทะเบียน", pay:"จ่ายเงิน", intern:"ฝึกงาน", career:"Resume และงาน", check:"ต้องเช็ก"};
+const DOCS = [
+  ["doc-pre","ผล MFU Pre-internship = S (ผ่าน)"],["doc-tr","สำเนา Transcript"],["doc-cert","สำเนาหนังสือรับรองความเป็นนักศึกษา"],
+  ["doc-cv","Resume"],["doc-parent","หนังสือยินยอมจากผู้ปกครอง"],["doc-co","เอกสารอื่นที่บริษัทหรือสำนักวิชาขอ"],["doc-accept","บริษัทตอบรับแล้ว"]
+];
+/* TOEIC round 2 */
+const R2_START = "2026-12-03", R2_LAST = "2027-02-15", READY = 700;
+const HIST_SCORES = [{d:"2026-10-29",s:665,label:"ซ้อม Test 2"},{d:"2026-11-28",s:580,label:"สอบจริง"}];
+const TOEIC_LINKS = [
+  ["📖 Test 3 Reading","https://claude.ai/artifact/JazAr26G3ZxLwbFjDZ34rf"],
+  ["🎧 Test 3 Listening","https://claude.ai/artifact/LAnr1gPQEypmJ8Y89JezJ4"],
+  ["🔤 ศัพท์","https://claude.ai/artifact/1L1dDCWeNn1i4xjVRU1kdm"]
+];
+
 const THMON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
-const THDOW = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
-const CHEERS = ["เก่งมาก! 🎉","อีกวันแล้ว สู้ ๆ 💪","ทำครบ! หูกับตาเก่งขึ้นอีกนิดแล้ว ✨","เยี่ยม! อย่าลืมนอนเร็วนะ 😴"];
-
-const days = PLAN.map((p,i)=>{
-  const d = new Date(START); d.setDate(START.getDate()+i);
-  const id = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  return {i, id, date:d, week:p[0], icon:p[1], topic:p[2], detail:p[3], tasks:p[4], lesson:p[5]||null};
-});
-/* one Memmoread vocab set per study day, alternating Listening / Reading word lists */
-{ let k = 0; days.forEach(d=>{ if(d.tasks.some(t=>t[0]==="vocab")){ k++; d.vocab = (k%2 ? "Actual-Listening-Test-" : "Actual-Reading-Test-") + Math.ceil(k/2); } }); }
-const required = day=>day.tasks.filter(t=>!t[5]);   // task[5] = bonus (optional)
-const isStudy = d=>d.week!=="w5" && d.week!=="w6";
-const STUDY_DAYS = days.filter(isStudy).length;
-
-/* ---------- state (db) ---------- */
+const THMONF = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const THDOWF = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const LOCAL_KEY = "schedule-plan-progress";
 const $ = s=>document.querySelector(s);
-let progress = {};           // id -> {tasks:{key:true}, hours, note}
-let db = null, sel = 0;
-const writing = {};          // id -> promise chain (one write at a time per day)
-const pending = {};          // id -> number of writes not yet confirmed
-function today0(){ const t = new Date(); t.setHours(0,0,0,0); return t; }
-const todayIdx = days.findIndex(d=>d.date.getTime()===today0().getTime());
-function isDone(day){ const p = progress[day.id]; return !!p && required(day).every(t=>p.tasks && p.tasks[t[0]]); }
-function doneCount(day){ const p = progress[day.id]; return required(day).filter(t=>p && p.tasks && p.tasks[t[0]]).length; }
+const pad = n=>String(n).padStart(2,"0");
+const iso = d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s=>{ const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const today0 = ()=>{ const t = new Date(); t.setHours(0,0,0,0); return t; };
+const addDays = (d,n)=>new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const be = y=>y+543;
+const fmt = d=>`${d.getDate()} ${THMON[d.getMonth()]}`;
+const daysTo = d=>Math.round((d - today0())/86400000);
+const esc = s=>String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const events = EV.map(e=>({id:e[0], start:parse(e[1]), end:parse(e[2]), cat:e[3], title:e[4], detail:e[5], src:e[6], url:e[7]||null}));
+const dayType = d=>d.getDay()===0 ? "rest" : d.getDay()===6 ? "test" : "study";
 
-function loadLocal(){ try{ return JSON.parse(localStorage.getItem(LOCAL_KEY)) || SEED; }catch(e){ return SEED; } }
-function saveLocal(){ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(progress)); }catch(e){} }
-function save(day){
-  const body = Object.assign({tasks:{}, hours:0, note:""}, progress[day.id], {date:day.id, topic:day.topic, at:new Date().toISOString()});
-  if(ONSITE) saveLocal();   // website: keep a copy in this browser too (works offline / signed out)
-  if(!db){ saveLocal(); $("#nSave").textContent = "✓ บันทึกในเครื่องนี้"; return; }
-  $("#nSave").textContent = "กำลังบันทึก...";
-  /* while writes for this day are in flight, snapshots carry older data — keep the local copy until the last write lands */
-  pending[day.id] = (pending[day.id]||0) + 1;
-  writing[day.id] = (writing[day.id]||Promise.resolve()).then(()=>db.collection("progress").doc(day.id).set(progress[day.id] ? Object.assign({}, body, progress[day.id], {date:day.id, topic:day.topic, at:new Date().toISOString()}) : body))
-    .then(()=>{ $("#nSave").textContent = "✓ บันทึกแล้ว"; })
-    .catch(e=>{ $("#nSave").textContent = "บันทึกไม่ได้ ลองติ๊กใหม่"; })
-    .finally(()=>{ pending[day.id]--; });
+/* ---------- state ---------- */
+let ticks = {}, notes = {}, study = {}, scores = {};
+let db = null;
+const pending = {};
+function loadLocal(){ try{ const v = JSON.parse(localStorage.getItem(LOCAL_KEY)); if(v){ ticks = v.ticks||{}; notes = v.notes||{}; study = v.study||{}; scores = v.scores||{}; } }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem(LOCAL_KEY, JSON.stringify({ticks, notes, study, scores})); }catch(e){} }
+const chain = {};
+function write(col, id, data){
+  saveLocal();
+  if(!db){ $("#tSave").textContent = "✓ บันทึกในเครื่องนี้"; return; }
+  $("#tSave").textContent = "กำลังบันทึก...";
+  const key = col+"/"+id; pending[key] = (pending[key]||0)+1;
+  chain[key] = (chain[key]||Promise.resolve()).then(()=>db.collection(col).doc(id).set(data))
+    .then(()=>{ $("#tSave").textContent = "✓ บันทึกแล้ว"; })
+    .catch(()=>{ $("#tSave").textContent = "บันทึกไม่ได้ ลองกดใหม่"; })
+    .finally(()=>{ pending[key]--; });
 }
+const isDone = e=>e.src==="hist" || !!ticks[e.id];
+function toggle(id){ ticks[id] = !ticks[id]; write("ticks", id, {done:!!ticks[id], at:new Date().toISOString()}); renderAll(); }
+function toggleStudy(day, k){
+  const s = Object.assign({}, study[day]||{}); s[k] = !s[k]; s.at = new Date().toISOString();
+  study[day] = s; write("study", day, s); renderAll();
+}
+const studied = s=>!!(s && (s.min || s.bonus || s.test));
 
-/* ---------- calendar ---------- */
-function renderLegend(){
-  $("#legend").innerHTML = Object.entries(WEEKS).map(([k,w])=>`<span><i style="background:var(--${k})"></i>${w.label}</span>`).join("")
-    + `<span>● ติ๊กแล้ว</span>`;
+/* ---------- today ---------- */
+function taskBtn(attrs, on, title, sub){
+  return `<button class="task${on?" on":""}" ${attrs} aria-pressed="${on}"><span class="box" aria-hidden="true"></span>
+    <span class="t"><b>${esc(title)}${on?` <span class="okword">✓ เสร็จ</span>`:""}</b>${sub?`<small>${sub}</small>`:""}</span></button>`;
 }
-function renderGrid(){
-  const g = $("#grid");
-  const head = ["อา","จ","อ","พ","พฤ","ศ","ส"].map((d,i)=>`<div class="dow${i===0?" sun":""}">${d}</div>`).join("");
-  const lead = START.getDay();
-  let cells = "";
-  for(let k=0;k<lead;k++) cells += `<div></div>`;
-  days.forEach(day=>{
-    const d = day.date, past = todayIdx>=0 ? day.i<todayIdx : today0()>d;
-    const dots = required(day).map(t=>`<i class="${progress[day.id]&&progress[day.id].tasks&&progress[day.id].tasks[t[0]]?"on":""}"></i>`).join("");
-    const cls = ["day", day.week, day.i===todayIdx?"today":"", day.i===sel?"sel":"", isDone(day)?"done":"", past?"past":""].join(" ");
-    const mon = d.getDate()===1 || day.i===0 ? `<small> ${THMON[d.getMonth()]}</small>` : "";
-    cells += `<button class="${cls}" data-i="${day.i}" aria-label="${d.getDate()} ${THMON[d.getMonth()]}: ${day.topic}${isDone(day)?" (ทำครบแล้ว)":""}">
-      <span class="num">${d.getDate()}${mon}</span><span class="ico" aria-hidden="true">${day.icon}</span>
-      <span class="topic">${day.topic}</span><span class="dots" aria-hidden="true">${dots}</span></button>`;
-  });
-  const tail = (7 - (lead + days.length) % 7) % 7;
-  for(let k=0;k<tail;k++){
-    const d = new Date(START); d.setDate(START.getDate()+days.length+k);
-    cells += `<div class="day blank"><span class="num">${d.getDate()}</span></div>`;
+function renderToday(){
+  const t = today0(), k = iso(t), s = study[k]||{}, type = dayType(t);
+  $("#tDate").textContent = `วัน${THDOWF[t.getDay()]} ${t.getDate()} ${THMONF[t.getMonth()]} ${be(t.getFullYear())}`;
+  const wk = Math.floor(daysTo(parse(R2_START)) / -7) + 1;
+  $("#tWeek").textContent = t >= parse(R2_START) ? `TOEIC รอบ 2 สัปดาห์ที่ ${wk}` : "";
+  let h = `<span class="kind">TOEIC</span>`;
+  if(type==="rest"){
+    h += `<p class="rest">วันพัก 🎮 เล่นเกมได้เต็มที่ ไม่ต้องรู้สึกผิด</p><p class="sub small">พรุ่งนี้ทำแค่ขั้นต่ำ 30 นาทีก็พอ จะได้ไม่ไหลยาว</p>`;
+  }else if(type==="test"){
+    h += taskBtn(`data-s="test"`, !!s.test, "มินิเทสต์ 30 ถึง 40 นาที", "ทำแบบสอบจริง จับเวลา ข้อไหนไม่มั่นใจกด 🚩<br>เสร็จแล้วบอก Claude ให้ลงคะแนนในกราฟ")
+       + taskBtn(`data-s="bonus"`, !!s.bonus, "โบนัส: ทวนข้อผิดของมินิเทสต์", "ทำหรือไม่ทำก็ได้");
+  }else{
+    const afterRest = t.getDay()===1;
+    h += taskBtn(`data-s="min"`, !!s.min, "ขั้นต่ำ 30 นาที", "ทำข้อสอบจับเวลา 1 ชุดเล็ก แล้วอ่านเฉลยข้อผิดและข้อ 🚩<br>ทำแค่นี้ก็นับว่าวันนี้ผ่าน")
+       + (afterRest ? `<p class="sub small">วันนี้ต่อจากวันพัก ทำแค่ขั้นต่ำก็พอ</p>` : "")
+       + taskBtn(`data-s="bonus"`, !!s.bonus, "โบนัส: ทำต่อตามแรงที่มี", "Part 7 แบ่งเป็นช่วงละ 25 นาที พัก 10 นาที<br>ไม่ได้ทำก็ไม่เป็นไร");
   }
-  g.innerHTML = head + cells;
-  g.querySelectorAll(".day[data-i]").forEach(b=>b.onclick=()=>{ select(+b.dataset.i); if(matchMedia("(max-width:900px)").matches) $("#note").scrollIntoView({behavior:"smooth",block:"start"}); });
+  h += `<div class="links">${TOEIC_LINKS.map(([l,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>`;
+  $("#tToeic").innerHTML = h;
+  $("#tToeic").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>toggleStudy(k, b.dataset.s));
+
+  const due = events.filter(e=>e.src!=="hist" && e.cat!=="term" && e.start<=t && (!isDone(e) || e.end>=t) && (e.end>=t || !isDone(e)))
+    .filter(e=>!(isDone(e) && e.end<t)).sort((a,b)=>a.end-b.end);
+  $("#tOther").innerHTML = `<span class="kind" style="background:var(--intern);color:#1d3a2c">เรื่องอื่น</span>` + (due.length ? due.map(e=>{
+    const late = !isDone(e) && e.end < t;
+    const when = late ? `<span class="late">เลยวันแล้ว (ถึง ${fmt(e.end)})</span>` : (e.start.getTime()===e.end.getTime() ? "วันนี้" : `ถึง ${fmt(e.end)}`);
+    const det = e.detail ? "<br>"+esc(e.detail).replace(/\n/g,"<br>") : "";
+    return taskBtn(`data-id="${e.id}"`, isDone(e), e.title, when + det);
+  }).join("") : `<p class="sub">วันนี้ไม่มีเรื่องอื่น</p>`);
+  $("#tOther").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+  const ta = $("#tNote"); if(document.activeElement !== ta) ta.value = notes[k] || "";
+}
+
+/* ---------- TOEIC progress ---------- */
+function renderToeic(){
+  const t = today0(), start = parse(R2_START);
+  const doneDays = Object.keys(study).filter(d=>d>=R2_START && studied(study[d]));
+  $("#daysDone").textContent = doneDays.length;
+  const mon = addDays(t, -((t.getDay()+6)%7));
+  let wkDone = 0; for(let i=0;i<7;i++){ if(studied(study[iso(addDays(mon,i))])) wkDone++; }
+  $("#weekDone").textContent = `สัปดาห์นี้ ${wkDone} วัน (นับรวม ไม่ต้องติดกัน)`;
+
+  const sc = Object.entries(scores).filter(([d,v])=>v && typeof v.score==="number").map(([d,v])=>({d, s:v.score, label:v.label||"มินิเทสต์"})).sort((a,b)=>a.d<b.d?-1:1);
+  let streak = 0; for(let i=sc.length-1;i>=0 && sc[i].s>=READY;i--) streak++;
+  const left = daysTo(parse(R2_LAST));
+  let r;
+  if(streak>=2) r = `<b>พร้อมแล้ว 🎉 จองรอบที่ใกล้ที่สุดได้เลย</b><span>คะแนนถึง ${READY} สองครั้งติดแล้ว</span>`;
+  else if(!sc.length) r = `<b>ยังไม่มีคะแนนรอบนี้</b><span>มินิเทสต์ครั้งแรกวันเสาร์นี้ จะได้รู้ว่ายืนอยู่ตรงไหน</span>`;
+  else r = `<b>ถึง ${READY} ติดกันแล้ว ${streak} จาก 2 ครั้ง</b><span>ล่าสุด ${sc[sc.length-1].s} คะแนน</span>`;
+  r += `<span class="sub small">พร้อมสอบ = ถึง ${READY} สองครั้งติด หรือถึง 15 ก.พ. ก็สอบเลย${left>0?` (อีก ${left} วัน)`:""}</span>`;
+  $("#ready").innerHTML = r;
+  drawChart(HIST_SCORES.concat(sc));
+
+  /* dot calendar from Monday of start week to the last day */
+  const first = addDays(start, -((start.getDay()+6)%7)), last = parse(R2_LAST);
+  let html = ["จ","อ","พ","พฤ","ศ","ส","อา"].map(x=>`<div class="dow">${x}</div>`).join("");
+  for(let d=first; d<=last; d=addDays(d,1)){
+    if(d<start){ html += `<div class="dd blank"></div>`; continue; }
+    const k = iso(d), s = study[k], cls = ["dd"];
+    if(studied(s)) cls.push("done"); if(s && s.bonus) cls.push("bonus");
+    if(dayType(d)==="rest") cls.push("restday");
+    if(k===R2_LAST) cls.push("exam");
+    if(d.getTime()===t.getTime()) cls.push("today"); else if(d>t) cls.push("future");
+    const lbl = `${d.getDate()} ${THMON[d.getMonth()]}${studied(s)?" ทำแล้ว":""}${dayType(d)==="rest"?" วันพัก":""}${k===R2_LAST?" วันสุดท้ายที่จะสอบ":""}`;
+    html += `<div class="${cls.join(" ")}" title="${lbl}" aria-label="${lbl}">${d.getDate()}</div>`;
+  }
+  $("#dots").innerHTML = html;
+}
+function drawChart(pts){
+  const W=560,H=220,L=44,R=16,T=16,B=34, lo=400, hi=950;
+  const t0 = parse("2026-10-25").getTime(), t1 = parse(R2_LAST).getTime();
+  const x = d=>L + (parse(d).getTime()-t0)/(t1-t0)*(W-L-R);
+  const y = s=>T + (hi-s)/(hi-lo)*(H-T-B);
+  let g = "";
+  [400,500,600,700,800,900].forEach(v=>{ g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+  g += `<line x1="${L}" x2="${W-R}" y1="${y(READY)}" y2="${y(READY)}" stroke="var(--pen)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R}" y="${y(READY)-6}" text-anchor="end" class="lbl" style="fill:var(--pen)">${READY} พร้อมสอบรอบ 2</text>`;
+  g += `<line x1="${L}" x2="${W-R}" y1="${y(900)}" y2="${y(900)}" stroke="var(--stamp)" stroke-width="1.5" stroke-dasharray="2 5"/><text x="${W-R}" y="${y(900)-6}" text-anchor="end" style="fill:var(--stamp)">เป้าสุดท้าย 900</text>`;
+  [["2026-11-01","พ.ย."],["2026-12-01","ธ.ค."],["2027-01-01","ม.ค."],["2027-02-01","ก.พ."]].forEach(([d,l])=>{ g += `<text x="${x(d)}" y="${H-10}" text-anchor="middle">${l}</text>`; });
+  const xr = x(R2_START); g += `<line x1="${xr}" x2="${xr}" y1="${T}" y2="${H-B}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/><text x="${xr+4}" y="${H-B-6}">เริ่มรอบ 2</text>`;
+  if(pts.length>1) g += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${pts.map(p=>`${x(p.d)},${y(p.s)}`).join(" ")}"/>`;
+  pts.forEach((p,i)=>{ const last = i===pts.length-1;
+    g += `<circle cx="${x(p.d)}" cy="${y(p.s)}" r="${last?6:4.5}" fill="${p.s>=READY?"var(--done)":"var(--card)"}" stroke="var(--ink)" stroke-width="2"><title>${esc(p.label)} ${p.s}</title></circle>`
+      + `<text x="${x(p.d)}" y="${y(p.s)-11}" text-anchor="middle" class="lbl">${p.s}</text>`; });
+  $("#chart").innerHTML = g;
+}
+
+/* ---------- lists ---------- */
+function renderNext(){
+  const t = today0(), until = addDays(t, 14);
+  const list = events.filter(e=>e.src!=="hist" && e.start>t && e.start<=until && !isDone(e) && e.cat!=="term" || (e.cat==="term" && e.start>t && e.start<=until))
+    .sort((a,b)=>a.start-b.start);
+  $("#nextList").innerHTML = list.length ? list.map(e=>{
+    const n = daysTo(e.start);
+    const range = e.start.getTime()===e.end.getTime() ? "" : `ถึง ${fmt(e.end)}`;
+    const body = e.cat==="term" ? `<p><i class="dot" style="background:var(--${e.cat})"></i><b>${esc(e.title)}</b></p>`
+      : taskBtn(`data-id="${e.id}"`, isDone(e), e.title, `<i class="dot" style="background:var(--${e.cat})"></i>${CATS[e.cat]}`);
+    return `<li><span class="d">${fmt(e.start)}<small>${range}</small><small class="left${n<=3?" soon":""}">อีก ${n} วัน</small></span><div>${body}</div></li>`;
+  }).join("") : `<li><span></span><p class="sub">2 สัปดาห์นี้ไม่มีเรื่องใหม่</p></li>`;
+  $("#nextList").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+}
+function renderAllList(){
+  const t = today0();
+  const todo = events.filter(e=>e.src!=="hist" && e.cat!=="term").sort((a,b)=>a.start-b.start);
+  const groups = [];
+  todo.forEach(e=>{ const key = e.start.getFullYear()*12+e.start.getMonth(); let g = groups.find(x=>x.key===key);
+    if(!g){ g = {key, name:`${THMONF[e.start.getMonth()]} ${be(e.start.getFullYear())}`, items:[]}; groups.push(g); } g.items.push(e); });
+  $("#allList").innerHTML = groups.map(g=>`<div class="mgroup"><h3>${g.name} <span class="sub small">${g.items.filter(isDone).length}/${g.items.length}</span></h3>`
+    + g.items.map(e=>{ const late = !isDone(e) && e.end<t;
+      const range = e.start.getTime()===e.end.getTime() ? fmt(e.start) : `${fmt(e.start)} ถึง ${fmt(e.end)}`;
+      return taskBtn(`data-id="${e.id}"`, isDone(e), e.title, `<i class="dot" style="background:var(--${e.cat})"></i>${CATS[e.cat]} ${range}${late?` <span class="late">เลยวันแล้ว</span>`:""}`); }).join("") + `</div>`).join("");
+  $("#allList").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+  $("#docList").innerHTML = DOCS.map(([id,l])=>taskBtn(`data-id="${id}"`, !!ticks[id], l, "")).join("");
+  $("#docList").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+  $("#histList").innerHTML = events.filter(e=>e.src==="hist").sort((a,b)=>b.start-a.start).map(e=>
+    `<li><span class="d">${fmt(e.start)}</span><div><b>${esc(e.title)}</b> <span class="okword">✓ เสร็จ</span>${e.detail?`<br><span class="sub small">${esc(e.detail)}</span>`:""}</div></li>`).join("");
 }
 function renderStats(){
-  const done = days.filter(d=>isStudy(d) && isDone(d)).length;
-  $("#stDone").textContent = `${done}/${STUDY_DAYS}`;
-  $("#barFill").style.width = (done/STUDY_DAYS*100)+"%";
-  const hours = Object.values(progress).reduce((n,p)=>n+(+p.hours||0),0);
-  $("#stHours").textContent = hours;
-  // streak: consecutive finished days ending today (or yesterday if today isn't finished yet)
-  let end = todayIdx>=0 ? todayIdx : (today0()>days[days.length-1].date ? days.length-1 : -1), s = 0;
-  if(end>=0 && !isDone(days[end])) end--;
-  for(let k=end;k>=0 && isDone(days[k]);k--) s++;
-  $("#stStreak").textContent = s + " 🔥";
-  const left = Math.max(0, Math.round((EXAM - today0())/86400000));
-  $("#stLeft").textContent = left;
+  const cd = s=>{ const n = daysTo(parse(s)); return n>0 ? n : (n===0 ? "วันนี้" : "✓"); };
+  $("#stReg").textContent = cd("2026-12-23"); $("#stOpen").textContent = cd("2027-01-04"); $("#stIntern").textContent = cd("2027-05-24");
 }
+function renderAll(){ renderStats(); renderToday(); renderToeic(); renderNext(); renderAllList(); }
 
-/* ---------- sticky note ---------- */
-function select(i){
-  sel = Math.max(0, Math.min(days.length-1, i));
-  try{ localStorage.setItem("toeic-cal-sel", sel); }catch(e){}
-  renderGrid(); renderNote();
-}
-function renderNote(){
-  const day = days[sel], d = day.date, p = progress[day.id] || {};
-  $("#nDate").textContent = `${THDOW[d.getDay()]} ${d.getDate()} ${THMON[d.getMonth()]}`;
-  const wk = $("#nWeek"); wk.textContent = `วันที่ ${day.i+1}  ${WEEKS[day.week].label}`; wk.style.background = `var(--${day.week})`;
-  $("#nTopic").textContent = day.icon + " " + day.topic;
-  $("#nDetail").textContent = day.detail;
-  if(day.tasks.some(t=>t[5])) $("#nDetail").insertAdjacentHTML("beforeend", "<br><small>⭐ = ถ้ามีเวลา วันยุ่งทำแค่ข้อ 1 กับ 2 ก็นับว่าผ่าน</small>");
-  let n = 0;
-  $("#nTasks").innerHTML = day.tasks.map(t=>{
-    const [k, type, label, time, url0, bonus] = t, on = p.tasks && p.tasks[k];
-    const url = url0===VOCAB ? (day.vocab ? MM+"/vocab/vocab-data/"+day.vocab : null) : url0;
-    const why = type==="learn" || type==="daily" ? "รอติวเตอร์" : "";
-    const open = url ? `<a class="open" href="${url}" target="_blank" rel="noopener">เปิด ↗</a>` : (why ? `<span class="nolink">${why}</span>` : "");
-    return `<div class="trow"><span class="no">${bonus ? "⭐" : ++n}</span>
-      <button class="task${on?" on":""}${bonus?" bonus":""}" data-k="${k}" role="checkbox" aria-checked="${!!on}">
-      <span class="box" aria-hidden="true"></span><span class="t"><span class="ty ${type}">${TYPE[type]}</span>${label}${time?`<small>${time}</small>`:""}</span></button>${open}</div>`;
-  }).join("");
-  $("#nTasks").querySelectorAll(".task").forEach(b=>b.onclick=()=>toggle(day, b.dataset.k));
-  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", String(+c.dataset.h===+p.hours)));
-  const ta = $("#nNote"); if(document.activeElement!==ta) ta.value = p.note || "";
-  $("#nCheer").textContent = isDone(day) ? CHEERS[day.i % CHEERS.length] : "";
-  $("#prevBtn").disabled = sel===0; $("#nextBtn").disabled = sel===days.length-1;
-  $("#nSave").textContent = db ? "" : (ONSITE ? "บันทึกในเครื่องนี้เท่านั้น" : "กำลังเชื่อมต่อ...");
-}
-function edit(day, fn){
-  const cur = progress[day.id] || {tasks:{}, hours:0, note:""};
-  const next = {tasks:Object.assign({}, cur.tasks), hours:cur.hours||0, note:cur.note||""};
-  fn(next); progress[day.id] = next;
-}
-function toggle(day, k){
-  const was = isDone(day);
-  edit(day, p=>{ p.tasks[k] = !p.tasks[k]; });
-  save(day); renderGrid(); renderNote(); renderStats();
-  if(!was && isDone(day)) celebrate();
-}
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
-  const day = days[sel];
-  edit(day, p=>{ p.hours = (+p.hours===+c.dataset.h) ? 0 : +c.dataset.h; });
-  save(day); renderNote(); renderStats();
-});
+/* ---------- controls ---------- */
 let noteTimer = null;
-$("#nNote").oninput = e=>{
-  const day = days[sel], v = e.target.value;
-  edit(day, p=>{ p.note = v; });
-  clearTimeout(noteTimer); noteTimer = setTimeout(()=>save(day), 900);
-};
-/* plain-text summary the learner pastes into chat (on the website the tutor cannot read the browser storage) */
-$("#copyBtn").onclick = ()=>{
-  const lines = days.filter(d=>progress[d.id]).map(d=>{
-    const p = progress[d.id], t = d.tasks.filter(x=>p.tasks && p.tasks[x[0]]).map(x=>x[2]);
-    return `วันที่ ${d.i+1} (${d.id}): ${isDone(d)?"ครบ":"ยังไม่ครบ"} | ทำแล้ว: ${t.join(", ")||"-"} | ${p.hours||0} ชม.${p.note?" | จด: "+p.note:""}`;
-  });
-  const txt = "ผลปฏิทิน TOEIC\n" + (lines.join("\n") || "ยังไม่มี");
-  const b = $("#copyBtn"), ok = ()=>{ b.textContent = "✓ คัดลอกแล้ว ไปวางในแชต"; setTimeout(()=>b.textContent = "📋 คัดลอกผลส่งติวเตอร์", 2000); };
-  try{ navigator.clipboard.writeText(txt).then(ok, ()=>prompt("คัดลอกข้อความนี้", txt)); }catch(e){ prompt("คัดลอกข้อความนี้", txt); }
-};
-$("#prevBtn").onclick = ()=>select(sel-1);
-$("#nextBtn").onclick = ()=>select(sel+1);
-document.addEventListener("keydown", e=>{
-  if(e.target.closest && e.target.closest("textarea")) return;
-  if(e.key==="ArrowLeft") select(sel-1);
-  if(e.key==="ArrowRight") select(sel+1);
-});
-
-/* little confetti of pencil marks when a day is finished */
-function celebrate(){
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const note = $("#note"), r = note.getBoundingClientRect();
-  for(let k=0;k<18;k++){
-    const s = document.createElement("span");
-    s.textContent = ["✓","★","✏️","♥"][k%4];
-    s.style.cssText = `position:fixed;left:${r.left + r.width/2}px;top:${r.top + 60}px;font-family:var(--font-hand);font-size:22px;color:var(--done);pointer-events:none;z-index:20;transition:transform 1s ease-out,opacity 1s`;
-    document.body.appendChild(s);
-    requestAnimationFrame(()=>{ s.style.transform = `translate(${(Math.random()-.5)*300}px,${-80-Math.random()*160}px) rotate(${(Math.random()-.5)*90}deg)`; s.style.opacity = "0"; });
-    setTimeout(()=>s.remove(), 1100);
-  }
-}
+$("#tNote").oninput = e=>{ const id = iso(today0()), v = e.target.value; notes[id] = v; saveLocal();
+  clearTimeout(noteTimer); noteTimer = setTimeout(()=>write("notes", id, {text:v, at:new Date().toISOString()}), 900); };
+["dAll","dIntern","dHist"].forEach(id=>{ const el = document.getElementById(id);
+  try{ if(localStorage.getItem("sp-open-"+id)==="1") el.open = true; }catch(e){}
+  el.addEventListener("toggle", ()=>{ try{ localStorage.setItem("sp-open-"+id, el.open?"1":"0"); }catch(e){} }); });
 
 /* ---------- boot ---------- */
-let saved = null; try{ saved = localStorage.getItem("toeic-cal-sel"); }catch(e){}
-sel = todayIdx>=0 ? todayIdx : (saved!==null ? +saved : 0);
-renderLegend(); renderGrid(); renderNote(); renderStats();
-if(ONSITE){ $("#tripLink").remove(); $("#examLink").href = PAGE.examday; $("#examLink").removeAttribute("target"); $("#siteNote").hidden = false; }
-$("#dirLessons").innerHTML = days.filter(d=>d.lesson).map(d=>`<a class="btnlink" href="${d.lesson}" target="_blank" rel="noopener">วันที่ ${d.i+1}: ${d.topic}</a>`).join("");
-function renderAll(){ renderGrid(); renderNote(); renderStats(); }
-/* live updates: every tick from any phone / iPad / computer shows up here within a second */
+loadLocal(); renderAll();
+/* GitHub Pages: Firebase (Google sign-in + Firestore). Rules allow only users/{uid}/** for that signed-in user. */
+let unsubs = [];
 function listen(){
-  return db.collection("progress").onSnapshot(snap=>{
-    const next = {};
-    snap.docs.forEach(doc=>{ if(doc.exists) next[doc.id] = doc.data(); });
-    // keep local copies of days still being written, and the note being typed right now
-    Object.keys(pending).forEach(id=>{ if(pending[id]>0 && progress[id]) next[id] = progress[id]; });
-    if(document.activeElement===$("#nNote") && progress[days[sel].id]) next[days[sel].id] = progress[days[sel].id];
-    progress = next; if(ONSITE) saveLocal(); renderAll();
-  }, err=>{ $("#nSave").textContent = "โหลดไม่ได้ ลองเปิดหน้าใหม่"; });
+  const fail = ()=>{ $("#tSave").textContent = "โหลดข้อมูลไม่ได้ ลองเปิดหน้าใหม่"; };
+  const sub = (col, apply)=>db.collection(col).onSnapshot(snap=>{
+    const next = {}; snap.docs.forEach(doc=>{ if(doc.exists) next[doc.id] = doc.data(); });
+    apply(next); saveLocal(); renderAll();
+  }, fail);
+  const keep = (col, cur, next)=>{ Object.keys(pending).forEach(k=>{ if(pending[k]>0 && k.startsWith(col+"/")){ const id = k.slice(col.length+1); if(cur[id]!==undefined) next[id] = cur[id]; } }); return next; };
+  unsubs = [
+    sub("ticks", n=>{ const t = {}; Object.entries(n).forEach(([k,v])=>{ if(v.done) t[k] = true; }); ticks = keep("ticks", ticks, t); }),
+    sub("notes", n=>{ const t = {}; Object.entries(n).forEach(([k,v])=>{ t[k] = v.text||""; }); notes = keep("notes", notes, t); }),
+    sub("study", n=>{ study = keep("study", study, n); }),
+    sub("scores", n=>{ scores = n; })
+  ];
 }
-
-/* ---------- website only: Firebase (Google sign-in + Firestore) so every device shares the same ticks ----------
-   window.FIREBASE_CONFIG is added by tools/build-site.js. Data lives at users/{uid}/progress/{date};
-   Firestore rules let only that signed-in user read or write it. */
 function loadScript(src){ return new Promise((ok,no)=>{ const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-async function startCloud(){
-  const box = $("#syncBox"), txt = $("#syncText"), btn = $("#syncBtn");
-  progress = loadLocal(); renderAll();
-  const cfg = window.FIREBASE_CONFIG;
-  if(!cfg){ $("#nSave").textContent = "บันทึกในเครื่องนี้"; return; }
-  box.hidden = false;
+(async()=>{
+  const txt = $("#syncText"), btn = $("#syncBtn");
   try{
     const B = "https://www.gstatic.com/firebasejs/10.12.2/";
     await loadScript(B+"firebase-app-compat.js");
     await Promise.all([loadScript(B+"firebase-auth-compat.js"), loadScript(B+"firebase-firestore-compat.js")]);
-  }catch(e){ txt.textContent = "⚠️ ต่อเน็ตไม่ได้ ตอนนี้บันทึกในเครื่องนี้"; return; }
-  firebase.initializeApp(cfg);
+  }catch(e){ txt.textContent = "ต่อเน็ตไม่ได้ ตอนนี้บันทึกในเครื่องนี้"; return; }
+  firebase.initializeApp(window.FIREBASE_CONFIG);
   const fs = firebase.firestore();
-  try{ await fs.enablePersistence({synchronizeTabs:true}); }catch(e){}   // offline ticks are sent when the internet comes back
+  try{ await fs.enablePersistence({synchronizeTabs:true}); }catch(e){}
   const auth = firebase.auth();
   btn.onclick = ()=>{
     if(auth.currentUser){ auth.signOut(); return; }
     const gp = new firebase.auth.GoogleAuthProvider();
-    auth.signInWithPopup(gp).catch(e=>{ if(e && /popup/.test(e.code||"")) auth.signInWithRedirect(gp); else txt.textContent = "⚠️ เข้าสู่ระบบไม่ได้ ลองใหม่"; });
+    auth.signInWithPopup(gp).catch(e=>{ if(e && /popup/.test(e.code||"")) auth.signInWithRedirect(gp); else txt.textContent = "เข้าสู่ระบบไม่ได้ ลองใหม่"; });
   };
-  let unsub = null;
   auth.onAuthStateChanged(async user=>{
-    if(unsub){ unsub(); unsub = null; }
+    unsubs.forEach(u=>u()); unsubs = [];
     btn.hidden = false;
     if(!user){
-      db = null; box.classList.remove("on");
-      txt.textContent = "⚠️ ยังไม่ซิงก์ ติ๊กแล้วอยู่แค่เครื่องนี้";
-      btn.textContent = "🔐 เข้าสู่ระบบด้วย Google";
-      progress = loadLocal(); renderAll(); return;
+      db = null; txt.textContent = "ยังไม่ซิงก์ ติ๊กแล้วอยู่แค่เครื่องนี้";
+      btn.textContent = "เข้าสู่ระบบด้วย Google";
+      loadLocal(); renderAll(); return;
     }
     const root = fs.collection("users").doc(user.uid);
     db = {collection:n=>root.collection(n)};
-    box.classList.add("on");
-    txt.textContent = "✓ ซิงก์ทุกเครื่องแล้ว";
+    txt.textContent = "ซิงก์ทุกเครื่องแล้ว";
     btn.textContent = "ออกจากระบบ";
-    // first time on this browser: upload days the cloud does not have yet (nothing is overwritten)
-    try{
-      const snap = await root.collection("progress").get();
-      const have = new Set(snap.docs.map(d=>d.id));
-      const local = loadLocal();
-      await Promise.all(Object.keys(local).filter(id=>!have.has(id)).map(id=>
-        root.collection("progress").doc(id).set(Object.assign({tasks:{}, hours:0, note:""}, local[id], {date:id}))));
-    }catch(e){}
-    unsub = listen();
+    listen();
   });
-}
-
-(async()=>{
-  if(ONSITE){ startCloud(); return; }
-  try{ db = window.claude ? await window.claude.use("db") : null; }catch(e){ db = null; }
-  if(!db){ progress = loadLocal(); renderAll(); $("#nSave").textContent = "บันทึกในเครื่องนี้"; return; }
-  $("#nSave").textContent = "";
-  listen();
 })();
 </script>
-
-</body>
-</html>
