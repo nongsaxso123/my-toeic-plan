@@ -1,30 +1,35 @@
 # Schedule Plan
 
-https://nongsaxso123.github.io/my-toeic-plan/
+Live site: https://nongsaxso123.github.io/my-toeic-plan/
 
-My personal planner for the last stretch of university: TOEIC study, the internship application, and the term deadlines, from December 2026 to my co-op in May 2027.
+## Purpose
 
-It started as a TOEIC day-by-day checklist. The first plan was too strict: when I missed a day, the unfinished work piled up and I stopped opening it. This version is built around that problem.
+Schedule Plan is a personal planning web application covering my final university term, TOEIC preparation and internship application, from December 2026 to the start of my co-op placement in May 2027.
 
-## What it does
+It replaces an earlier day-by-day TOEIC checklist. That checklist assumed every planned day would be completed, so each missed day added to a growing backlog of unfinished work. This version is designed to tolerate missed days while still showing measurable progress.
 
-* **Today first.** The page opens on today's tasks only, not the whole calendar.
-* **A minimum and a bonus.** Every study day has a 30 minute minimum that counts as done, and an optional bonus. Missed days do not carry over, so there is never a backlog.
-* **Weekly mini test score.** Each week's practice test score is logged, so I see my real level early instead of finding out near the exam.
-* **Progress at a glance.** Days done, current week, and countdowns to registration, the new term and the internship.
-* **Notes per day.** A short note box for what got in the way, so the plan can be adjusted.
-* **Works on every device.** Sign in with Google and ticks, notes and scores sync between phone and laptop. Without signing in, it still works and saves in the browser.
+## Approach
 
-## Stack
+* **Daily focus.** The page opens on the current day's tasks rather than the full calendar.
+* **Minimum and optional work.** Each study day defines a small required task and an optional extension. Unfinished work does not carry over to later days.
+* **Regular measurement.** Practice test scores are recorded each week, so the current level is known early rather than close to the exam.
+* **Visible progress.** Completed days, the current week, and countdowns to key dates are shown at the top of the page.
+* **Daily notes.** A short note can be recorded for each day to explain what affected the plan, so it can be adjusted.
+* **Synchronisation across devices.** After signing in with Google, progress is stored in the cloud and shared between devices. Without signing in, the page still works and stores progress in the browser.
 
-* HTML, CSS and plain JavaScript in one file. No framework and no build step for the page itself.
-* Firebase Authentication (Google sign-in).
-* Cloud Firestore for the data, with offline persistence so ticks made without internet are sent later.
-* Firestore security rules (`firestore.rules`): each user can read and write only `users/{their uid}`.
-* GitHub Pages for hosting.
-* Light and dark mode from the system setting, layout that works on a phone.
+## Technology
 
-## Data
+| Area | Technology |
+|---|---|
+| Front end | HTML, CSS and JavaScript in a single file, without a framework or build step |
+| Authentication | Firebase Authentication with Google sign-in |
+| Database | Cloud Firestore, with offline persistence |
+| Access control | Firestore security rules (`firestore.rules`) |
+| Hosting | GitHub Pages |
+
+The interface supports light and dark themes and is responsive on mobile devices.
+
+## Data model
 
 ```
 users/{uid}/ticks/{taskId}    { done, at }
@@ -33,8 +38,10 @@ users/{uid}/study/{date}      { min, bonus, test, note }
 users/{uid}/scores/{date}     { score, label }
 ```
 
-The Firebase web API key in `index.html` is public by design, as with every Firebase web app. Access is controlled by the security rules above, and the key is restricted to this site in Google Cloud.
+## Security
 
-## How it was built
+The Firebase web API key in `index.html` is public by design, as in every Firebase web application. Access to data is enforced by the Firestore security rules, which allow each signed-in user to read and write only their own documents under `users/{uid}`. The key is also restricted in Google Cloud to requests from this site.
 
-I wrote the rules of the plan (minimum per day, no carry over, weekly score) and tested it on my own study days. The code was written with Claude Code, and I reviewed and changed it as the plan changed.
+## Development
+
+I defined the planning rules and tested the application during my own study. The code was written with Claude Code, and I reviewed and revised it as the plan evolved.
