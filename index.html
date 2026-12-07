@@ -71,6 +71,7 @@ h1 mark{background:linear-gradient(transparent 55%,var(--intern) 55%,var(--inter
 .okword{color:var(--done);font-weight:700;font-size:.9rem;white-space:nowrap}
 .late{color:var(--stamp);font-weight:700;font-size:.85rem}
 .links{display:flex;flex-wrap:wrap;gap:8px}
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-right:.4em;flex:none}.ic svg{display:block;width:100%;height:100%}
 .btn{display:inline-flex;align-items:center;min-height:40px;border:2px solid currentColor;border-radius:999px;padding:2px 14px;font-weight:700;text-decoration:none;background:transparent}
 textarea{width:100%;min-height:64px;background:transparent;border:none;border-bottom:2px dashed currentColor;resize:vertical;
   background-image:repeating-linear-gradient(transparent 0 27px,rgba(0,0,0,.12) 27px 28px);line-height:28px;padding:0 2px}
@@ -127,7 +128,7 @@ details.more>.in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px
 <div class="page">
   <header>
     <p class="sub">ปี 4 ภาค 2 ถึงฝึกงาน (ธ.ค. 2569 ถึง ก.ย. 2570)</p>
-    <h1>แผน <mark>ปี 4</mark> ✏️</h1>
+    <h1>แผน <mark>ปี 4</mark></h1>
     <div class="stats">
       <div class="stat hand"><b id="stReg"></b><span>วัน ถึงลงทะเบียน</span></div>
       <div class="stat hand"><b id="stOpen"></b><span>วัน ถึงเปิดภาค 2</span></div>
@@ -148,7 +149,7 @@ details.more>.in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px
   </section>
 
   <section class="panel hand" aria-label="TOEIC รอบ 2">
-    <h2>📈 TOEIC รอบ 2</h2>
+    <h2><i class="ic" data-i="trending-up"></i>TOEIC รอบ 2</h2>
     <div class="big"><p><b id="daysDone">0</b> วันที่ทำแล้ว</p><p class="sub" id="weekDone"></p></div>
     <div class="ready" id="ready"></div>
     <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 560 220" role="img" aria-label="กราฟคะแนน TOEIC"></svg></div>
@@ -163,17 +164,17 @@ details.more>.in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px
   </section>
 
   <section class="panel hand" aria-label="2 สัปดาห์ข้างหน้า">
-    <h2>⏰ 2 สัปดาห์ข้างหน้า</h2>
+    <h2><i class="ic" data-i="calendar"></i>2 สัปดาห์ข้างหน้า</h2>
     <ul class="next" id="nextList"></ul>
   </section>
 
   <details class="more" id="dAll">
-    <summary>📝 ทุกเรื่องที่ต้องทำ ถึง ก.ย. 2570</summary>
+    <summary><i class="ic" data-i="list-checks"></i>ทุกเรื่องที่ต้องทำ ถึง ก.ย. 2570</summary>
     <div class="in" id="allList"></div>
   </details>
 
   <details class="more" id="dIntern">
-    <summary>🧭 ฝึกงาน: ขั้นตอนและเอกสาร</summary>
+    <summary><i class="ic" data-i="briefcase"></i>ฝึกงาน: ขั้นตอนและเอกสาร</summary>
     <div class="in">
       <ol class="steps">
         <li>ผ่านกิจกรรม MFU Pre-internship</li>
@@ -186,18 +187,18 @@ details.more>.in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px
         <li>ฝึกจบแล้ว นำเสนอผลงาน 13 ถึง 24 ก.ย. 2570</li>
       </ol>
       <p class="sub small">สหกิจ 16 สัปดาห์ เกรดเฉลี่ยอย่างน้อย 2.00 และหน่วยกิตอย่างน้อย 90</p>
-      <h3>📎 เอกสารยื่น MIS</h3>
+      <h3><i class="ic" data-i="paperclip"></i>เอกสารยื่น MIS</h3>
       <div id="docList"></div>
     </div>
   </details>
 
   <details class="more" id="dHist">
-    <summary>🕘 ทำไปแล้ว</summary>
+    <summary><i class="ic" data-i="history"></i>ทำไปแล้ว</summary>
     <div class="in"><ul class="next" id="histList"></ul></div>
   </details>
 
   <details class="more">
-    <summary>🔎 วันที่มาจากไหน</summary>
+    <summary><i class="ic" data-i="info"></i>วันที่มาจากไหน</summary>
     <div class="in srcs">
       <a href="https://reg.mfu.ac.th/academic-calendar" target="_blank" rel="noopener">ปฏิทินการศึกษา MFU (reg.mfu.ac.th)</a>
       <a href="https://reg.mfu.ac.th/announcement" target="_blank" rel="noopener">ประกาศส่วนทะเบียน MFU</a>
@@ -251,7 +252,7 @@ const EV = [
   ["p-house","2027-05-01","2027-05-20","intern","หาที่พัก และวางแผนเดินทางไปฝึกงาน","","plan"],
   ["s2-close","2027-05-08","2027-05-08","term","ปิดภาค 2 (ประมาณ)","","web"],
   ["p-exit","2027-05-08","2027-05-15","check","ถามรอบสอบ Exit Exam อีก 3 วิชา","รอดูอีเมลส่วนทะเบียน เลยเวลาแล้วสิทธิ์หลุด","plan"],
-  ["in-start","2027-05-24","2027-05-24","intern","วันแรกของการฝึกงาน 🎉","","mis"],
+  ["in-start","2027-05-24","2027-05-24","intern","วันแรกของการฝึกงาน","","mis"],
   ["in-pay","2027-05-24","2027-05-27","pay","จ่ายค่าวิชาฝึกงานใน REG","","mis"],
   ["in-visit","2027-07-05","2027-09-10","intern","อาจารย์มาเยี่ยมที่ฝึกงาน","","mis"],
   ["p-job","2027-08-01","2027-09-30","career","อัปเดต Resume และเริ่มสมัครงาน","","plan"],
@@ -266,10 +267,22 @@ const DOCS = [
 /* TOEIC round 2 */
 const R2_START = "2026-12-03", R2_LAST = "2027-02-15", READY = 700;
 const HIST_SCORES = [{d:"2026-10-29",s:665,label:"ซ้อม Test 2"},{d:"2026-11-28",s:580,label:"สอบจริง"}];
+/* icons: Lucide (lucide.dev, ISC license) */
+const ICONS = {"trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/><polyline points=\"16 7 22 7 22 13\"/>", "calendar": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "list-checks": "<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8M13 12h8M13 18h8\"/>", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "paperclip": "<path d=\"m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48\"/>", "history": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/>", "book-open": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>", "languages": "<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>"};
+function ic(n){ return `<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||""}</svg></i>`; }
+document.querySelectorAll("i.ic[data-i]").forEach(el=>{ el.outerHTML = ic(el.dataset.i); });
+/* every link to another site opens in a new tab */
+document.addEventListener("click", e=>{
+  const a = e.target.closest && e.target.closest("a[href^='http']");
+  if(!a || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const w = window.open(a.href, "_blank");
+  if(w) w.opener = null;
+});
 const TOEIC_LINKS = [
-  ["📖 Test 3 Reading","https://claude.ai/artifact/JazAr26G3ZxLwbFjDZ34rf"],
-  ["🎧 Test 3 Listening","https://claude.ai/artifact/LAnr1gPQEypmJ8Y89JezJ4"],
-  ["🔤 ศัพท์","https://claude.ai/artifact/1L1dDCWeNn1i4xjVRU1kdm"]
+  ["book-open","Test 3 Reading","https://claude.ai/artifact/JazAr26G3ZxLwbFjDZ34rf"],
+  ["headphones","Test 3 Listening","https://claude.ai/artifact/LAnr1gPQEypmJ8Y89JezJ4"],
+  ["languages","ศัพท์","https://claude.ai/artifact/1L1dDCWeNn1i4xjVRU1kdm"]
 ];
 
 const THMON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
@@ -326,17 +339,17 @@ function renderToday(){
   $("#tWeek").textContent = t >= parse(R2_START) ? `TOEIC รอบ 2 สัปดาห์ที่ ${wk}` : "";
   let h = `<span class="kind">TOEIC</span>`;
   if(type==="rest"){
-    h += `<p class="rest">วันพัก 🎮 เล่นเกมได้เต็มที่ ไม่ต้องรู้สึกผิด</p><p class="sub small">พรุ่งนี้ทำแค่ขั้นต่ำ 30 นาทีก็พอ จะได้ไม่ไหลยาว</p>`;
+    h += `<p class="rest">วันพัก เล่นเกมได้เต็มที่ ไม่ต้องรู้สึกผิด</p><p class="sub small">พรุ่งนี้ทำแค่ขั้นต่ำ 30 นาทีก็พอ จะได้ไม่ไหลยาว</p>`;
   }else if(type==="test"){
-    h += taskBtn(`data-s="test"`, !!s.test, "มินิเทสต์ 30 ถึง 40 นาที", "ทำแบบสอบจริง จับเวลา ข้อไหนไม่มั่นใจกด 🚩<br>เสร็จแล้วบอก Claude ให้ลงคะแนนในกราฟ")
+    h += taskBtn(`data-s="test"`, !!s.test, "มินิเทสต์ 30 ถึง 40 นาที", `ทำแบบสอบจริง จับเวลา ข้อไหนไม่มั่นใจกด ${ic("flag")}<br>เสร็จแล้วบอก Claude ให้ลงคะแนนในกราฟ`)
        + taskBtn(`data-s="bonus"`, !!s.bonus, "โบนัส: ทวนข้อผิดของมินิเทสต์", "ทำหรือไม่ทำก็ได้");
   }else{
     const afterRest = t.getDay()===1;
-    h += taskBtn(`data-s="min"`, !!s.min, "ขั้นต่ำ 30 นาที", "ทำข้อสอบจับเวลา 1 ชุดเล็ก แล้วอ่านเฉลยข้อผิดและข้อ 🚩<br>ทำแค่นี้ก็นับว่าวันนี้ผ่าน")
+    h += taskBtn(`data-s="min"`, !!s.min, "ขั้นต่ำ 30 นาที", `ทำข้อสอบจับเวลา 1 ชุดเล็ก แล้วอ่านเฉลยข้อผิดและข้อที่ปักธง ${ic("flag")}<br>ทำแค่นี้ก็นับว่าวันนี้ผ่าน`)
        + (afterRest ? `<p class="sub small">วันนี้ต่อจากวันพัก ทำแค่ขั้นต่ำก็พอ</p>` : "")
        + taskBtn(`data-s="bonus"`, !!s.bonus, "โบนัส: ทำต่อตามแรงที่มี", "Part 7 แบ่งเป็นช่วงละ 25 นาที พัก 10 นาที<br>ไม่ได้ทำก็ไม่เป็นไร");
   }
-  h += `<div class="links">${TOEIC_LINKS.map(([l,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>`;
+  h += `<div class="links">${TOEIC_LINKS.map(([i,l,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${ic(i)}${l}</a>`).join("")}</div>`;
   $("#tToeic").innerHTML = h;
   $("#tToeic").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>toggleStudy(k, b.dataset.s));
 
@@ -365,7 +378,7 @@ function renderToeic(){
   let streak = 0; for(let i=sc.length-1;i>=0 && sc[i].s>=READY;i--) streak++;
   const left = daysTo(parse(R2_LAST));
   let r;
-  if(streak>=2) r = `<b>พร้อมแล้ว 🎉 จองรอบที่ใกล้ที่สุดได้เลย</b><span>คะแนนถึง ${READY} สองครั้งติดแล้ว</span>`;
+  if(streak>=2) r = `<b>พร้อมแล้ว จองรอบที่ใกล้ที่สุดได้เลย</b><span>คะแนนถึง ${READY} สองครั้งติดแล้ว</span>`;
   else if(!sc.length) r = `<b>ยังไม่มีคะแนนรอบนี้</b><span>มินิเทสต์ครั้งแรกวันเสาร์นี้ จะได้รู้ว่ายืนอยู่ตรงไหน</span>`;
   else r = `<b>ถึง ${READY} ติดกันแล้ว ${streak} จาก 2 ครั้ง</b><span>ล่าสุด ${sc[sc.length-1].s} คะแนน</span>`;
   r += `<span class="sub small">พร้อมสอบ = ถึง ${READY} สองครั้งติด หรือถึง 15 ก.พ. ก็สอบเลย${left>0?` (อีก ${left} วัน)`:""}</span>`;
